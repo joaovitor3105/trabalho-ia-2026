@@ -1,0 +1,10 @@
+Métrica / Propriedade,Valor
+Quantidade de amostras (instâncias),569
+Total de colunas no arquivo bruto (wdbc.data),32
+Atributos preditores (numéricos contínuos float64),30
+Atributos categóricos preditores,0
+"Variável-alvo (diagnosis: M=Maligno, B=Benigno)",1 (binária)
+Valores ausentes (missing values),0
+Registros duplicados (todas as colunas),0
+Registros duplicados (apenas nos 30 preditores),0
+IDs únicos de pacientes/lâminas,569 / 569
