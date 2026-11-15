@@ -275,10 +275,20 @@ class FeatureSelectionProblem:
             shuffle=True,
             random_state=self.seed,
         )
-        # Pré-computa os índices dos folds de validação cruzada para eficiência e reprodutibilidade exata
+        # Pré-computa os índices e transformações univariadas (SimpleImputer + StandardScaler)
+        # ajustadas estritamente dentro de cada fold de treino (zero data leakage)
         self._cv_folds: List[Tuple[np.ndarray, np.ndarray]] = list(
             self.cv.split(self.X_train, self.y_train)
         )
+        self._prepared_folds: List[Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] = []
+        for tr_idx, val_idx in self._cv_folds:
+            imp = SimpleImputer(strategy="median")
+            scaler = StandardScaler()
+            X_tr_fold = scaler.fit_transform(imp.fit_transform(self.X_train[tr_idx]))
+            X_val_fold = scaler.transform(imp.transform(self.X_train[val_idx]))
+            self._prepared_folds.append(
+                (X_tr_fold, self.y_train[tr_idx], X_val_fold, self.y_train[val_idx])
+            )
 
         self.n_evaluations: int = 0
         self.n_feasible_evaluations: int = 0
@@ -363,17 +373,14 @@ class FeatureSelectionProblem:
         if self.use_cache and key in self._f1_cache:
             return self._f1_cache[key]
 
-        X_sub = self.X_train[:, selected_indices]
-        pipeline = self._build_pipeline()
-        scores = cross_val_score(
-            pipeline,
-            X_sub,
-            self.y_train,
-            cv=self._cv_folds,
-            scoring="f1_macro",
-            n_jobs=1,
-        )
-        f1_cv = float(np.mean(scores))
+        fold_scores: List[float] = []
+        for X_tr_fold, y_tr_fold, X_val_fold, y_val_fold in self._prepared_folds:
+            clf = clone(self.base_estimator)
+            clf.fit(X_tr_fold[:, selected_indices], y_tr_fold)
+            y_pred = clf.predict(X_val_fold[:, selected_indices])
+            fold_scores.append(float(f1_score(y_val_fold, y_pred, average="macro", zero_division=0)))
+
+        f1_cv = float(np.mean(fold_scores))
 
         if self.use_cache:
             self._f1_cache[key] = f1_cv
