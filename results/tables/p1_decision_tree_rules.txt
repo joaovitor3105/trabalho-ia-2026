@@ -1,0 +1,38 @@
+# Árvore de Decisão final (criterion=entropy, max_depth=4) ajustada em todo o treino (455 amostras)
+# Profundidade efetiva = 4 | folhas = 12 | limiares nas unidades originais dos atributos (sem escalonamento)
+# class: 0 = Benigno (B), 1 = Maligno (M)
+
+|--- perimeter_worst <= 114.4500
+|   |--- concave_points_worst <= 0.1110
+|   |   |--- area_se <= 45.1700
+|   |   |   |--- texture_worst <= 33.3500
+|   |   |   |   |--- weights: [223.0000, 0.0000] class: 0
+|   |   |   |--- texture_worst >  33.3500
+|   |   |   |   |--- weights: [14.0000, 1.0000] class: 0
+|   |   |--- area_se >  45.1700
+|   |   |   |--- compactness_se <= 0.0143
+|   |   |   |   |--- weights: [0.0000, 3.0000] class: 1
+|   |   |   |--- compactness_se >  0.0143
+|   |   |   |   |--- weights: [4.0000, 0.0000] class: 0
+|   |--- concave_points_worst >  0.1110
+|   |   |--- texture_worst <= 25.7350
+|   |   |   |--- area_se <= 33.4000
+|   |   |   |   |--- weights: [24.0000, 0.0000] class: 0
+|   |   |   |--- area_se >  33.4000
+|   |   |   |   |--- weights: [2.0000, 2.0000] class: 0
+|   |   |--- texture_worst >  25.7350
+|   |   |   |--- concave_points_mean <= 0.0549
+|   |   |   |   |--- weights: [13.0000, 7.0000] class: 0
+|   |   |   |--- concave_points_mean >  0.0549
+|   |   |   |   |--- weights: [0.0000, 15.0000] class: 1
+|--- perimeter_worst >  114.4500
+|   |--- concave_points_mean <= 0.0501
+|   |   |--- texture_worst <= 28.9700
+|   |   |   |--- concave_points_se <= 0.0064
+|   |   |   |   |--- weights: [0.0000, 1.0000] class: 1
+|   |   |   |--- concave_points_se >  0.0064
+|   |   |   |   |--- weights: [5.0000, 0.0000] class: 0
+|   |   |--- texture_worst >  28.9700
+|   |   |   |--- weights: [0.0000, 6.0000] class: 1
+|   |--- concave_points_mean >  0.0501
+|   |   |--- weights: [0.0000, 135.0000] class: 1
