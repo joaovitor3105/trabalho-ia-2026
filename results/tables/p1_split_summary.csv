@@ -1,0 +1,4 @@
+particao,n_amostras,n_benigno,n_maligno,pct_maligno
+completa,569,357,212,37.26
+treino,455,285,170,37.36
+teste,114,72,42,36.84
