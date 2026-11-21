@@ -1,0 +1,4 @@
+modelo,escalonamento,parametros,n_configuracoes_avaliadas,cv_f1_macro_mean,cv_f1_macro_std,test_f1_macro
+Árvore de Decisão,sem_escalonamento,"criterion=entropy, max_depth=4",20,0.9331800905426915,0.020989555759902707,0.9210526315789473
+KNN,com_escalonamento,n_neighbors=3,10,0.9713458189320259,0.021754696523973237,0.9322062696457395
+SVM,com_escalonamento,"C=10.0, kernel=rbf",12,0.9740924634913869,0.00996490990401461,0.9712773998488284

@@ -67,6 +67,34 @@ print(ev.to_row())     # cv_<métrica>_mean / cv_<métrica>_std / test_<métrica
 
 ---
 
+## 🌳 Parte 1 — Modelos Clássicos: Árvore de Decisão, KNN e SVM
+
+Implementado em `src/supervised/train_models.py` (`make part1`). Para cada modelo, um `GridSearchCV` roda sobre o `Pipeline` completo, nas mesmas 5 partições do treino. A configuração escolhida é a de maior **F1 Macro médio na CV**; o teste só é usado depois, uma única vez, para avaliar o modelo já escolhido.
+
+| Modelo | Hiperparâmetros investigados | Escalonamento |
+| :--- | :--- | :--- |
+| Árvore de Decisão | `criterion ∈ {gini, entropy}` × `max_depth ∈ {1, …, 8, 10, None}` | Não (árvores são invariantes à escala; os limiares das regras ficam nas unidades originais) |
+| KNN | `n_neighbors ∈ {3, 5, 7, 11, 15}` | Com e sem `StandardScaler` |
+| SVM | `kernel ∈ {linear, rbf}` × `C ∈ {0.1, 1, 10}` | Com e sem `StandardScaler` |
+
+**Artefatos gerados:**
+- **Tabelas (`results/tables/`):**
+  - `p1_tuning_<modelo>.csv`: todas as configurações, com média ± dp das 5 métricas na CV;
+  - `p1_best_params.csv`: configuração escolhida para cada modelo;
+  - `p1_scaling_comparison.{csv,md}`: comparação com e sem escalonamento para KNN e SVM;
+  - `p1_modelos_results.{csv,md}`: CV × Teste Final;
+  - `p1_modelos_cv_fold_metrics.csv`: métricas de cada fold;
+  - `p1_decision_tree_rules.txt` e `p1_decision_tree_feature_importance.csv`: regras e importância dos atributos da árvore final.
+- **Figuras (`results/figures/`):**
+  - `p1_tuning_{decision_tree,knn,svm}.png`: curvas de ajuste dos hiperparâmetros;
+  - `p1_decision_tree.png`: a árvore final;
+  - `p1_confusion_matrices.png`: matrizes de confusão (CV e Teste);
+  - `p1_model_comparison.png`: comparação entre os modelos.
+
+Os modelos ensemble (Random Forest e AdaBoost) entram no mesmo fluxo como novos `ModelSpec` em `get_model_specs()`.
+
+---
+
 ## 🧬 Proposta Técnica de Escopo — Parte 2 (Seção 8 e Apêndice A/B)
 
 ### 1. Identificação Oficial do Problema
