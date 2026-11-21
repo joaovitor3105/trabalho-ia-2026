@@ -67,31 +67,33 @@ print(ev.to_row())     # cv_<métrica>_mean / cv_<métrica>_std / test_<métrica
 
 ---
 
-## 🌳 Parte 1 — Modelos Clássicos: Árvore de Decisão, KNN e SVM
+## 🌳 Parte 1 — Classificadores Clássicos e Ensembles (Árvore, KNN, SVM, Random Forest e AdaBoost)
 
 Implementado em `src/supervised/train_models.py` (`make part1`). Para cada modelo, um `GridSearchCV` roda sobre o `Pipeline` completo, nas mesmas 5 partições do treino. A configuração escolhida é a de maior **F1 Macro médio na CV**; o teste só é usado depois, uma única vez, para avaliar o modelo já escolhido.
 
-| Modelo | Hiperparâmetros investigados | Escalonamento |
-| :--- | :--- | :--- |
-| Árvore de Decisão | `criterion ∈ {gini, entropy}` × `max_depth ∈ {1, …, 8, 10, None}` | Não (árvores são invariantes à escala; os limiares das regras ficam nas unidades originais) |
-| KNN | `n_neighbors ∈ {3, 5, 7, 11, 15}` | Com e sem `StandardScaler` |
-| SVM | `kernel ∈ {linear, rbf}` × `C ∈ {0.1, 1, 10}` | Com e sem `StandardScaler` |
+| Modelo | Família | Hiperparâmetros investigados | Escalonamento |
+| :--- | :--- | :--- | :--- |
+| **Árvore de Decisão** | Árvore Única | `criterion ∈ {gini, entropy}` × `max_depth ∈ {1, …, 8, 10, None}` | Não (árvores são invariantes à escala; os limiares das regras ficam nas unidades originais) |
+| **KNN** | Baseado em Instâncias | `n_neighbors ∈ {3, 5, 7, 11, 15}` | Com e sem `StandardScaler` |
+| **SVM** | Margem Máxima / Kernel | `kernel ∈ {linear, rbf}` × `C ∈ {0.1, 1, 10}` | Com e sem `StandardScaler` |
+| **Random Forest** | Ensemble (*Bagging*) | `n_estimators ∈ {25, 50, 100, 200}` × `max_depth ∈ {3, 5, 8, None}` × `max_features ∈ {sqrt, log2}` | Não (amostragem *bootstrap* + subespaço aleatório de atributos por nó e agregação por votação) |
+| **AdaBoost** | Ensemble (*Boosting*) | `n_estimators ∈ {25, 50, 100, 200}` × `learning_rate ∈ {0.05, 0.1, 0.5, 1.0}` | Não (treinamento sequencial de *decision stumps* com reponderação adaptativa dos erros) |
 
 **Artefatos gerados:**
 - **Tabelas (`results/tables/`):**
-  - `p1_tuning_<modelo>.csv`: todas as configurações, com média ± dp das 5 métricas na CV;
-  - `p1_best_params.csv`: configuração escolhida para cada modelo;
+  - `p1_tuning_<modelo>.csv`: todas as configurações dos 5 modelos, com média ± dp das 5 métricas na CV;
+  - `p1_best_params.csv`: configuração escolhida para cada um dos 5 classificadores;
   - `p1_scaling_comparison.{csv,md}`: comparação com e sem escalonamento para KNN e SVM;
-  - `p1_modelos_results.{csv,md}`: CV × Teste Final;
-  - `p1_modelos_cv_fold_metrics.csv`: métricas de cada fold;
-  - `p1_decision_tree_rules.txt` e `p1_decision_tree_feature_importance.csv`: regras e importância dos atributos da árvore final.
+  - `p1_modelos_results.{csv,md}`: tabela comparativa consolidada dos 5 modelos (CV 5 folds média ± dp × Teste Final);
+  - `p1_modelos_cv_fold_metrics.csv`: métricas detalhadas de cada fold para os 5 modelos;
+  - `p1_decision_tree_rules.txt` e `p1_decision_tree_feature_importance.csv`: regras e importância dos atributos da árvore final;
+  - `p1_ensemble_feature_importance.csv`: comparação das importâncias dos 30 atributos entre Árvore de Decisão, Random Forest e AdaBoost.
 - **Figuras (`results/figures/`):**
-  - `p1_tuning_{decision_tree,knn,svm}.png`: curvas de ajuste dos hiperparâmetros;
-  - `p1_decision_tree.png`: a árvore final;
-  - `p1_confusion_matrices.png`: matrizes de confusão (CV e Teste);
-  - `p1_model_comparison.png`: comparação entre os modelos.
-
-Os modelos ensemble (Random Forest e AdaBoost) entram no mesmo fluxo como novos `ModelSpec` em `get_model_specs()`.
+  - `p1_tuning_{decision_tree,knn,svm,random_forest,adaboost}.png`: curvas de ajuste dos hiperparâmetros dos 5 modelos;
+  - `p1_decision_tree.png`: visualização da árvore de decisão final;
+  - `p1_ensemble_feature_importance.png`: top atributos mais relevantes comparando Árvore Única, Random Forest (*bagging*) e AdaBoost (*boosting*);
+  - `p1_confusion_matrices.png`: matrizes de confusão dos 5 modelos (CV agregada e Teste Final);
+  - `p1_model_comparison.png`: comparação consolidada entre os 5 classificadores (CV ± dp e Teste Final).
 
 ---
 

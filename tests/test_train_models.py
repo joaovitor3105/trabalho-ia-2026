@@ -1,10 +1,11 @@
-"""Testes da busca de hiperparâmetros e avaliação dos modelos clássicos (Parte 1, issue #3)."""
+"""Testes da busca de hiperparâmetros e avaliação dos 5 classificadores da Parte 1 (issues #3 e #4)."""
 
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 import pytest
+from sklearn.ensemble import AdaBoostClassifier, RandomForestClassifier
 from sklearn.model_selection import GridSearchCV
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC
@@ -17,8 +18,10 @@ from src.supervised.train_models import (
     UNSCALED,
     ModelSpec,
     export_decision_tree,
+    export_ensemble_analysis,
     format_params,
     get_classic_model_specs,
+    get_ensemble_model_specs,
     get_model_specs,
     run_experiment,
     save_experiment,
@@ -33,12 +36,18 @@ def data() -> DataSplit:
 
 
 def small_specs() -> list:
-    """Grades reduzidas (mesma estrutura das oficiais) para manter os testes rápidos."""
+    """Grades reduzidas (mesma estrutura das oficiais para os 5 modelos) para manter os testes rápidos."""
     return [
         ModelSpec("decision_tree", "Árvore de Decisão", DecisionTreeClassifier(random_state=42),
                   {"criterion": ["gini", "entropy"], "max_depth": [2, 4, None]}, variants=(UNSCALED,)),
         ModelSpec("knn", "KNN", KNeighborsClassifier(), {"n_neighbors": [3, 7]}, variants=(SCALED, UNSCALED)),
         ModelSpec("svm", "SVM", SVC(), {"kernel": ["linear", "rbf"], "C": [0.1, 1.0]}, variants=(SCALED,)),
+        ModelSpec("random_forest", "Random Forest", RandomForestClassifier(random_state=42),
+                  {"n_estimators": [10, 25], "max_depth": [3, None], "max_features": ["sqrt", "log2"]},
+                  variants=(UNSCALED,)),
+        ModelSpec("adaboost", "AdaBoost", AdaBoostClassifier(random_state=42),
+                  {"n_estimators": [10, 25], "learning_rate": [0.1, 1.0]},
+                  variants=(UNSCALED,)),
     ]
 
 
@@ -48,7 +57,7 @@ def experiment(data):
 
 
 # ---------------------------------------------------------------------------
-# Especificações (critérios de aceite da issue #3)
+# Especificações (critérios de aceite das issues #3 e #4)
 # ---------------------------------------------------------------------------
 def test_classic_specs_cover_acceptance_criteria() -> None:
     specs = {s.key: s for s in get_classic_model_specs()}
@@ -71,7 +80,31 @@ def test_classic_specs_cover_acceptance_criteria() -> None:
     assert svm.param_grid["C"] == [0.1, 1.0, 10.0]
     assert set(svm.variants) == {SCALED, UNSCALED}
 
-    assert [s.key for s in get_model_specs()] == ["decision_tree", "knn", "svm"]
+
+def test_ensemble_specs_cover_acceptance_criteria() -> None:
+    specs = {s.key: s for s in get_ensemble_model_specs()}
+    assert set(specs) == {"random_forest", "adaboost"}
+
+    rf = specs["random_forest"]
+    assert isinstance(rf.estimator, RandomForestClassifier)
+    assert len(rf.param_grid["n_estimators"]) >= 3
+    assert "max_depth" in rf.param_grid and len(rf.param_grid["max_depth"]) >= 3
+    assert "max_features" in rf.param_grid and len(rf.param_grid["max_features"]) >= 2
+    assert rf.estimator.random_state == 42
+
+    ab = specs["adaboost"]
+    assert isinstance(ab.estimator, AdaBoostClassifier)
+    assert len(ab.param_grid["n_estimators"]) >= 3
+    assert len(ab.param_grid["learning_rate"]) >= 3
+    assert ab.estimator.random_state == 42
+
+    assert [s.key for s in get_model_specs()] == [
+        "decision_tree",
+        "knn",
+        "svm",
+        "random_forest",
+        "adaboost",
+    ]
 
 
 def test_model_spec_validation() -> None:
@@ -168,7 +201,7 @@ def test_selection_never_uses_test_set(data, experiment) -> None:
 # Experimento e artefatos
 # ---------------------------------------------------------------------------
 def test_experiment_results(experiment) -> None:
-    assert list(experiment.evaluations) == ["decision_tree", "knn", "svm"]
+    assert list(experiment.evaluations) == ["decision_tree", "knn", "svm", "random_forest", "adaboost"]
     for key, ev in experiment.evaluations.items():
         tuning = experiment.tunings[key]
         assert ev.params["escalonamento"] == tuning.best_variant
@@ -185,8 +218,8 @@ def test_experiment_results(experiment) -> None:
     assert scaling["selecionado"].sum() == 1
 
     best = experiment.best_params_table()
-    assert best["modelo"].tolist() == ["Árvore de Decisão", "KNN", "SVM"]
-    assert best["n_configuracoes_avaliadas"].tolist() == [6, 4, 4]
+    assert best["modelo"].tolist() == ["Árvore de Decisão", "KNN", "SVM", "Random Forest", "AdaBoost"]
+    assert best["n_configuracoes_avaliadas"].tolist() == [6, 4, 4, 8, 4]
 
 
 def test_experiment_is_reproducible(data, experiment) -> None:
@@ -212,11 +245,15 @@ def test_save_experiment_writes_all_artifacts(tmp_path, experiment) -> None:
 
     expected = {
         tables / "t_tuning_decision_tree.csv", tables / "t_tuning_knn.csv", tables / "t_tuning_svm.csv",
+        tables / "t_tuning_random_forest.csv", tables / "t_tuning_adaboost.csv",
         tables / "t_best_params.csv", tables / "t_scaling_comparison.csv", tables / "t_scaling_comparison.md",
         tables / "t_modelos_results.csv", tables / "t_modelos_results.md", tables / "t_modelos_cv_fold_metrics.csv",
         tables / "t_decision_tree_rules.txt", tables / "t_decision_tree_feature_importance.csv",
+        tables / "t_ensemble_feature_importance.csv",
         figures / "t_tuning_decision_tree.png", figures / "t_tuning_knn.png", figures / "t_tuning_svm.png",
+        figures / "t_tuning_random_forest.png", figures / "t_tuning_adaboost.png",
         figures / "t_confusion_matrices.png", figures / "t_model_comparison.png", figures / "t_decision_tree.png",
+        figures / "t_ensemble_feature_importance.png",
     }
     assert expected <= set(paths.values())
     for path in expected:
@@ -225,6 +262,16 @@ def test_save_experiment_writes_all_artifacts(tmp_path, experiment) -> None:
     tuning_csv = pd.read_csv(tables / "t_tuning_knn.csv")
     assert "_params" not in tuning_csv.columns
     assert {"escalonamento", "n_neighbors", "cv_f1_macro_mean", "cv_f1_macro_std", "selecionado"} <= set(tuning_csv)
+
+    results_csv = pd.read_csv(tables / "t_modelos_results.csv")
+    assert len(results_csv) == 5
+    assert results_csv["modelo"].tolist() == ["Árvore de Decisão", "KNN", "SVM", "Random Forest", "AdaBoost"]
+
+    ens_imp = pd.read_csv(tables / "t_ensemble_feature_importance.csv")
+    assert len(ens_imp) == 30
+    for col in ("importancia_decision_tree", "importancia_random_forest", "importancia_adaboost"):
+        assert col in ens_imp.columns
+        assert np.isclose(ens_imp[col].sum(), 1.0)
 
 
 def test_decision_tree_export(tmp_path, experiment) -> None:
