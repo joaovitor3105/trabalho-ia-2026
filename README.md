@@ -43,6 +43,30 @@ Este repositório reúne duas investigações computacionais integradas:
 
 ---
 
+## 🛡️ Protocolo da Parte 1 — Pré-processamento sem *Data Leakage* e Validação
+
+Implementado em `src/supervised/preprocess.py` (particionamento e `Pipeline`) e `src/supervised/evaluate.py` (métricas), e compartilhado pelos 5 classificadores:
+
+1. **Particionamento antes de qualquer transformação:** `train_test_split(test_size=0.20, stratify=y, random_state=42)` → **455 amostras de treino** (37,36% malignas) e **114 de teste** (36,84% malignas). É exatamente a mesma partição usada pelo avaliador da Parte 2 (`src/optimization/problem.py`).
+2. **Pré-processamento encapsulado:** `Pipeline([("preprocessor", ColumnTransformer([SimpleImputer(strategy="median"), StandardScaler()])), ("classifier", modelo)])`. Imputação e escalonamento são ajustados apenas nos dados de treino de cada `fit` (cada fold da CV, cada combinação do `GridSearchCV` e o ajuste final). A variante `scale=False` (`make_pipeline_variants`) remove só o `StandardScaler`, para a comparação com e sem escalonamento em KNN e SVM.
+3. **Validação cruzada:** `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)` aplicada **somente ao treino** e materializada em uma lista fixa de índices (`DataSplit.cv_splits`), de modo que todos os modelos e buscas de hiperparâmetros usam as mesmas partições.
+4. **Métricas (`evaluate.py`):** Acurácia, Precisão Macro, Revocação Macro, F1 Macro, ROC-AUC e Matriz de Confusão (`[[VN, FP], [FN, VP]]`, classe positiva = Maligno). Os resultados da **Validação Cruzada** (média ± desvio-padrão dos 5 folds) e do **Teste Final** (modelo reajustado em todo o treino e avaliado uma única vez) ficam em colunas separadas (`cv_*` e `test_*`). A escolha de hiperparâmetros usa apenas o F1 Macro da CV (`REFIT_METRIC`).
+
+```python
+from src.supervised.preprocess import prepare_data, build_pipeline
+from src.supervised.evaluate import evaluate_model
+from sklearn.neighbors import KNeighborsClassifier
+
+data = prepare_data()  # treino/teste estratificados + 5 folds fixos
+ev = evaluate_model("KNN", build_pipeline(KNeighborsClassifier()),
+                    data.X_train, data.y_train, data.X_test, data.y_test, data.cv_splits)
+print(ev.to_row())     # cv_<métrica>_mean / cv_<métrica>_std / test_<métrica>
+```
+
+`make preprocess` gera `results/tables/p1_split_summary.csv` (composição de treino/teste) e `results/tables/p1_cv_folds.csv` (composição de cada fold).
+
+---
+
 ## 🧬 Proposta Técnica de Escopo — Parte 2 (Seção 8 e Apêndice A/B)
 
 ### 1. Identificação Oficial do Problema
@@ -127,9 +151,12 @@ make install
 # 2. Executar testes de validação (avaliador, reparo de restrições e reprodutibilidade)
 make test
 
-# 3. Executar Parte 1 (Aprendizado Supervisionado e Ensembles)
+# 3. Gerar as tabelas do protocolo de particionamento e validação (Parte 1)
+make preprocess
+
+# 4. Executar Parte 1 (Aprendizado Supervisionado e Ensembles)
 make part1
 
-# 4. Executar Parte 2 (Experimentos comparativos: AG, PSO Binário e CLONALG)
+# 5. Executar Parte 2 (Experimentos comparativos: AG, PSO Binário e CLONALG)
 make part2
 ```
