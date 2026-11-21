@@ -128,6 +128,8 @@ Os modelos ensemble (Random Forest e AdaBoost) entram no mesmo fluxo como novos 
    - *Seleção e Clonagem:* Seleção dos $n_1$ melhores anticorpos e geração de clones proporcional ao ranking de afinidade.
    - *Hipermutação Somática:* Taxa de inversão de bits **inversamente proporcional à afinidade** ($p_{\text{mut}}(\text{rank}) = p_{\min} + (p_{\max} - p_{\min}) \cdot \frac{\text{rank} - 1}{n_1 - 1}$), preservando soluções de alta afinidade com pequenas perturbações e explorando mais intensamente clones de menor afinidade, seguida de `repair(x)`.
    - *Diversificação:* Substituição dos $d$ anticorpos de menor afinidade por novos receptores aleatórios viáveis a cada geração.
+   - *Re-seleção:* Cada anticorpo selecionado só é substituído pelo seu melhor clone se este tiver afinidade estritamente maior, então o melhor anticorpo nunca é perdido.
+   - *Parâmetros padrão:* $N = 20$, $n_1 = 10$ e clones por ranking $n_c(r) = \max(1, \text{round}(\beta N / r))$ com $\beta = 0,5$ (30 clones por geração). A hipermutação vai de $p_{\min} = 1/D$ a $p_{\max} = 0,20$, e são substituídos $d = 4$ receptores. Com isso, cada geração custa 34 avaliações e cabem ~29 gerações no orçamento $B$.
 
 ### 4. Protocolo Experimental e Orçamento Comum
 - **Orçamento de Avaliações da Função Objetivo:** Fixado em **$B = 1.000$ avaliações de `evaluate()`** por execução para cada um dos três algoritmos (contabilizando inicialização, filhos, partículas e clones mutados).
