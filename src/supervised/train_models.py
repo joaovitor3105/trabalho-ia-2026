@@ -1,6 +1,6 @@
 """Treinamento, ajuste de hiperparâmetros e comparação dos classificadores da Parte 1.
 
-Modelos clássicos (issue #3) — Seção 3.4 do edital:
+Modelos obrigatórios (issues #3 e #4) — Seção 3.4 do edital:
 
 - **Árvore de Decisão** (``DecisionTreeClassifier``): profundidade máxima (``max_depth``) e
   critério de divisão (``gini`` vs. ``entropy``). Árvores são invariantes a transformações
@@ -11,6 +11,18 @@ Modelos clássicos (issue #3) — Seção 3.4 do edital:
   na votação binária), **com e sem** escalonamento.
 - **SVM** (``SVC``): kernels ``linear`` e ``rbf`` × ``C ∈ {0.1, 1, 10}``, **com e sem**
   escalonamento (``gamma="scale"``, padrão do scikit-learn).
+- **Random Forest** (``RandomForestClassifier`` — *bagging*): número de árvores
+  ``n_estimators ∈ {25, 50, 100, 200}``, profundidade máxima ``max_depth ∈ {3, 5, 8, None}`` e
+  subamostragem de atributos por divisão ``max_features ∈ {"sqrt", "log2"}``. Cada árvore é
+  ajustada sobre uma amostra *bootstrap* (com reposição) do treino e avalia apenas um
+  subconjunto aleatório de atributos em cada nó, descorrelacionando as árvores na presença de
+  multicolinearidade e reduzindo a variância por agregação (média das probabilidades / votação).
+- **AdaBoost** (``AdaBoostClassifier`` — *boosting*): número de estimadores
+  ``n_estimators ∈ {25, 50, 100, 200}`` e taxa de aprendizado
+  ``learning_rate ∈ {0.05, 0.1, 0.5, 1.0}``. Os aprendizes fracos (*decision stumps*, árvores
+  de profundidade 1) são treinados sequencialmente: a cada rodada, exemplos classificados
+  incorretamente recebem peso maior, concentrando os próximos estimadores nos casos difíceis
+  próximos à fronteira de decisão e combinando-os por votação ponderada.
 
 Protocolo (definido em :mod:`src.supervised.preprocess` e :mod:`src.supervised.evaluate`):
 
@@ -38,6 +50,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple, Union
 import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, clone
+from sklearn.ensemble import AdaBoostClassifier, RandomForestClassifier
 from sklearn.model_selection import GridSearchCV
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC
@@ -80,6 +93,11 @@ DT_CRITERIA: List[str] = ["gini", "entropy"]
 KNN_K_VALUES: List[int] = [3, 5, 7, 11, 15]
 SVM_KERNELS: List[str] = ["linear", "rbf"]
 SVM_C_VALUES: List[float] = [0.1, 1.0, 10.0]
+RF_N_ESTIMATORS: List[int] = [25, 50, 100, 200]
+RF_MAX_DEPTHS: List[Optional[int]] = [3, 5, 8, None]
+RF_MAX_FEATURES: List[str] = ["sqrt", "log2"]
+AB_N_ESTIMATORS: List[int] = [25, 50, 100, 200]
+AB_LEARNING_RATES: List[float] = [0.05, 0.1, 0.5, 1.0]
 
 
 # ---------------------------------------------------------------------------
@@ -158,12 +176,47 @@ def get_classic_model_specs(seed: int = SEED) -> List[ModelSpec]:
     ]
 
 
-def get_model_specs(seed: int = SEED) -> List[ModelSpec]:
-    """Registro de todos os modelos da Parte 1 executados por :func:`main`.
+def get_ensemble_model_specs(seed: int = SEED) -> List[ModelSpec]:
+    """Random Forest (bagging) e AdaBoost (boosting) com as grades investigadas na issue #4."""
+    return [
+        ModelSpec(
+            key="random_forest",
+            name="Random Forest",
+            estimator=RandomForestClassifier(random_state=seed),
+            param_grid={
+                "n_estimators": RF_N_ESTIMATORS,
+                "max_depth": RF_MAX_DEPTHS,
+                "max_features": RF_MAX_FEATURES,
+            },
+            variants=(UNSCALED,),
+            rationale=(
+                "Ensemble por bagging: combina n_estimators árvores treinadas em amostras "
+                "bootstrap independentes com subamostragem aleatória de atributos (max_features) "
+                "em cada nó e controle de complexidade (max_depth), agregando predições por "
+                "votação para reduzir a variância e a correlação entre árvores."
+            ),
+        ),
+        ModelSpec(
+            key="adaboost",
+            name="AdaBoost",
+            estimator=AdaBoostClassifier(random_state=seed),
+            param_grid={
+                "n_estimators": AB_N_ESTIMATORS,
+                "learning_rate": AB_LEARNING_RATES,
+            },
+            variants=(UNSCALED,),
+            rationale=(
+                "Ensemble por boosting sequencial: treina aprendizes fracos (stumps de profundidade 1) "
+                "em série, reponderando iterativamente as amostras com maior peso nos erros do "
+                "estimador anterior e modulando a contribuição de cada rodada por learning_rate."
+            ),
+        ),
+    ]
 
-    Issue #4 (Random Forest e AdaBoost): acrescentar os ``ModelSpec`` dos ensembles aqui.
-    """
-    return get_classic_model_specs(seed)
+
+def get_model_specs(seed: int = SEED) -> List[ModelSpec]:
+    """Registro dos 5 classificadores obrigatórios da Parte 1 executados por :func:`main`."""
+    return get_classic_model_specs(seed) + get_ensemble_model_specs(seed)
 
 
 # ---------------------------------------------------------------------------
@@ -459,6 +512,77 @@ def export_decision_tree(
     return {"rules": rules_path, "importance": importance_path, "plot": plot_path}
 
 
+def export_ensemble_analysis(
+    evaluations: Dict[str, ModelEvaluation],
+    tables_dir: Union[str, Path],
+    figures_dir: Union[str, Path],
+    prefix: str = "p1",
+    top_n: int = 12,
+) -> Dict[str, Path]:
+    """Compara importância de atributos e desempenho entre Árvore Única, Random Forest e AdaBoost."""
+    import matplotlib.pyplot as plt
+
+    tree_keys = [k for k in ("decision_tree", "random_forest", "adaboost") if k in evaluations]
+    if not tree_keys:
+        return {}
+
+    tables_dir, figures_dir = Path(tables_dir), Path(figures_dir)
+    tables_dir.mkdir(parents=True, exist_ok=True)
+    figures_dir.mkdir(parents=True, exist_ok=True)
+    paths: Dict[str, Path] = {}
+
+    first_clf = evaluations[tree_keys[0]].final_estimator.named_steps["classifier"]
+    feature_names = [str(f) for f in first_clf.feature_names_in_]
+    imp_df = pd.DataFrame({"atributo": feature_names})
+    col_map: Dict[str, str] = {}
+
+    for key in tree_keys:
+        ev = evaluations[key]
+        clf = ev.final_estimator.named_steps["classifier"]
+        col = f"importancia_{key}"
+        imp_df[col] = np.asarray(clf.feature_importances_, dtype=np.float64)
+        col_map[key] = col
+
+    imp_cols = list(col_map.values())
+    imp_df["importancia_media"] = imp_df[imp_cols].mean(axis=1)
+    sort_col = col_map.get("random_forest", "importancia_media")
+    imp_df = imp_df.sort_values([sort_col, "importancia_media"], ascending=False).reset_index(drop=True)
+
+    imp_csv = tables_dir / f"{prefix}_ensemble_feature_importance.csv"
+    imp_df.to_csv(imp_csv, index=False)
+    paths["ensemble_importance_csv"] = imp_csv
+
+    # Gráfico comparativo dos top_n atributos mais relevantes entre Árvore, RF e AdaBoost
+    top_df = imp_df.head(min(top_n, len(imp_df))).iloc[::-1]
+    y = np.arange(len(top_df), dtype=float)
+    height = 0.8 / len(tree_keys)
+    palette = {"decision_tree": "#2b5c8f", "random_forest": "#3a8f5c", "adaboost": "#c94a4a"}
+
+    fig, ax = plt.subplots(figsize=(8.8, max(4.2, 0.38 * len(top_df) + 1.2)))
+    for i, key in enumerate(tree_keys):
+        ev = evaluations[key]
+        pos = y - 0.4 + height * (i + 0.5)
+        ax.barh(
+            pos,
+            top_df[col_map[key]],
+            height=height * 0.92,
+            color=palette.get(key, "#5f6b7a"),
+            alpha=0.88,
+            label=ev.name,
+        )
+    ax.set_yticks(y, labels=top_df["atributo"].tolist())
+    ax.set_xlabel("Importância relativa do atributo (soma = 1,0 por modelo)")
+    ax.set_title(
+        f"Top {len(top_df)} atributos mais importantes: Árvore Única vs. Ensembles (Bagging e Boosting)",
+        fontweight="bold",
+    )
+    ax.grid(axis="x", alpha=0.3)
+    fig.tight_layout()
+    _legend_below(fig, [ax], ncol=len(tree_keys))
+    paths["fig_ensemble_importance"] = _save(fig, figures_dir / f"{prefix}_ensemble_feature_importance.png")
+    return paths
+
+
 # ---------------------------------------------------------------------------
 # Figuras de ajuste de hiperparâmetros
 # ---------------------------------------------------------------------------
@@ -568,6 +692,102 @@ def plot_svm_tuning(cv_table: pd.DataFrame, output_path: Union[str, Path]) -> Pa
     return _save(fig, output_path)
 
 
+def plot_random_forest_tuning(cv_table: pd.DataFrame, output_path: Union[str, Path]) -> Path:
+    """F1 Macro (CV) em função de ``n_estimators`` por ``max_depth`` e ``max_features``."""
+    import matplotlib.pyplot as plt
+
+    max_features_vals = list(dict.fromkeys(cv_table["max_features"]))
+    depths = list(dict.fromkeys(cv_table["max_depth"]))
+    n_ests = sorted(cv_table["n_estimators"].astype(int).unique())
+    x = np.arange(len(n_ests), dtype=float)
+
+    fig, axes = plt.subplots(
+        1, len(max_features_vals), figsize=(5.4 * len(max_features_vals), 4.4), sharey=True, squeeze=False
+    )
+    palette = ["#2b5c8f", "#d08a2c", "#3a8f5c", "#8a4fa3", "#c94a4a"]
+    markers = ["o", "s", "^", "D", "v"]
+    shifts = np.linspace(-0.10, 0.10, len(depths)) if len(depths) > 1 else np.array([0.0])
+    sel = cv_table[cv_table["selecionado"]].iloc[0]
+
+    for ax, mf in zip(axes[0], max_features_vals):
+        for i, depth in enumerate(depths):
+            sub = (
+                cv_table[(cv_table["max_features"] == mf) & (cv_table["max_depth"] == depth)]
+                .assign(_n=lambda d: d["n_estimators"].astype(int))
+                .set_index("_n")
+                .loc[n_ests]
+            )
+            ax.errorbar(
+                x + shifts[i],
+                sub[f"{_METRIC}_mean"],
+                yerr=sub[f"{_METRIC}_std"],
+                label=f"max_depth = {depth}",
+                color=palette[i % len(palette)],
+                marker=markers[i % len(markers)],
+                capsize=3,
+                linewidth=1.5,
+            )
+        if str(sel["max_features"]) == str(mf):
+            d_idx = depths.index(sel["max_depth"])
+            n_idx = n_ests.index(int(sel["n_estimators"]))
+            _mark_selected(ax, x[n_idx] + shifts[d_idx], sel[f"{_METRIC}_mean"], sel["parametros"])
+        ax.set_xticks(x, labels=[str(n) for n in n_ests])
+        ax.set_xlabel("Número de árvores (n_estimators)")
+        ax.set_title(f"max_features = {mf}", fontweight="bold")
+        ax.grid(alpha=0.3)
+
+    axes[0][0].set_ylabel(_Y_LABEL)
+    fig.suptitle("Random Forest (Bagging): n_estimators × max_depth × max_features", fontweight="bold")
+    fig.tight_layout()
+    _legend_below(fig, list(axes[0]), ncol=min(len(depths) + 1, 3))
+    return _save(fig, output_path)
+
+
+def plot_adaboost_tuning(cv_table: pd.DataFrame, output_path: Union[str, Path]) -> Path:
+    """F1 Macro (CV) em função de ``n_estimators`` para cada ``learning_rate``."""
+    import matplotlib.pyplot as plt
+
+    rates = list(dict.fromkeys(cv_table["learning_rate"]))
+    n_ests = sorted(cv_table["n_estimators"].astype(int).unique())
+    x = np.arange(len(n_ests), dtype=float)
+
+    fig, ax = plt.subplots(figsize=(8.0, 4.4))
+    palette = ["#2b5c8f", "#d08a2c", "#3a8f5c", "#c94a4a", "#8a4fa3"]
+    markers = ["o", "s", "^", "D", "v"]
+    shifts = np.linspace(-0.10, 0.10, len(rates)) if len(rates) > 1 else np.array([0.0])
+
+    for i, lr in enumerate(rates):
+        sub = (
+            cv_table[cv_table["learning_rate"] == lr]
+            .assign(_n=lambda d: d["n_estimators"].astype(int))
+            .set_index("_n")
+            .loc[n_ests]
+        )
+        ax.errorbar(
+            x + shifts[i],
+            sub[f"{_METRIC}_mean"],
+            yerr=sub[f"{_METRIC}_std"],
+            label=f"learning_rate = {lr}",
+            color=palette[i % len(palette)],
+            marker=markers[i % len(markers)],
+            capsize=3,
+            linewidth=1.5,
+        )
+    sel = cv_table[cv_table["selecionado"]].iloc[0]
+    lr_idx = rates.index(sel["learning_rate"])
+    n_idx = n_ests.index(int(sel["n_estimators"]))
+    _mark_selected(ax, x[n_idx] + shifts[lr_idx], sel[f"{_METRIC}_mean"], sel["parametros"])
+
+    ax.set_xticks(x, labels=[str(n) for n in n_ests])
+    ax.set_xlabel("Número de estimadores (n_estimators)")
+    ax.set_ylabel(_Y_LABEL)
+    ax.set_title("AdaBoost (Boosting): n_estimators × taxa de aprendizado (learning_rate)", fontweight="bold")
+    ax.grid(alpha=0.3)
+    fig.tight_layout()
+    _legend_below(fig, [ax], ncol=min(len(rates) + 1, 3))
+    return _save(fig, output_path)
+
+
 def plot_model_comparison(evaluations: Sequence[ModelEvaluation], output_path: Union[str, Path]) -> Path:
     """Barras de Acurácia, F1 Macro e ROC-AUC (CV média ± dp) com o valor no teste (◆)."""
     import matplotlib.pyplot as plt
@@ -595,7 +815,7 @@ def plot_model_comparison(evaluations: Sequence[ModelEvaluation], output_path: U
     ax.set_title("Comparação dos modelos — CV 5 folds (barras ± dp) e Teste Final (◆)", fontweight="bold")
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
-    _legend_below(fig, [ax], ncol=len(evaluations) + 1)
+    _legend_below(fig, [ax], ncol=min(len(evaluations) + 1, 3))
     return _save(fig, output_path)
 
 
@@ -613,6 +833,8 @@ _TUNING_PLOTS = {
     "decision_tree": plot_decision_tree_tuning,
     "knn": plot_knn_tuning,
     "svm": plot_svm_tuning,
+    "random_forest": plot_random_forest_tuning,
+    "adaboost": plot_adaboost_tuning,
 }
 
 
@@ -676,6 +898,8 @@ def save_experiment(
     if "decision_tree" in result.evaluations:
         tree_paths = export_decision_tree(result.evaluations["decision_tree"], tables_dir, figures_dir, prefix)
         paths.update({f"tree_{k}": v for k, v in tree_paths.items()})
+    if "random_forest" in result.evaluations or "adaboost" in result.evaluations:
+        paths.update(export_ensemble_analysis(result.evaluations, tables_dir, figures_dir, prefix))
     return paths
 
 
