@@ -193,4 +193,7 @@ make part1
 
 # 5. Executar Parte 2 (Experimentos comparativos: AG, PSO Binário e CLONALG)
 make part2
+
+# 6. Compilar o relatório (reports/relatorio.tex -> reports/relatorio.pdf; requer pdflatex e bibtex)
+make report
 ```
