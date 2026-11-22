@@ -32,3 +32,4 @@ htmlcov/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+reports/relatorio.html

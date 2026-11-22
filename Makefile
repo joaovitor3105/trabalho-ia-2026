@@ -1,4 +1,4 @@
-.PHONY: help install data eda preprocess part1 part2 test all clean
+.PHONY: help install data eda preprocess part1 part2 test report all clean
 
 PYTHON ?= python3
 
@@ -9,6 +9,7 @@ help:
 	@echo "  make part1    - Executa o pipeline de Aprendizado Supervisionado e Ensembles (Parte 1)"
 	@echo "  make part2    - Executa os experimentos de Computação Natural: AG, BPSO e CLONALG (Parte 2)"
 	@echo "  make test     - Executa os testes automatizados (avaliador, restrições e algoritmos)"
+	@echo "  make report   - Compila o Relatório Técnico final em PDF (reports/relatorio.pdf)"
 	@echo "  make all      - Executa testes, Parte 1 e Parte 2 completos"
 	@echo "  make clean    - Remove arquivos temporários e caches Python"
 
@@ -27,7 +28,10 @@ part2:
 test:
 	$(PYTHON) -m pytest tests/ -v
 
-all: test part1 part2
+report:
+	$(PYTHON) reports/build_pdf.py
+
+all: test part1 part2 report
 
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} +
