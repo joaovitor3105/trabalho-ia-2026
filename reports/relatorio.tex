@@ -5,87 +5,176 @@
 \usepackage{lmodern}
 \usepackage[brazilian]{babel}
 \usepackage{geometry}
-\geometry{top=2cm, bottom=2cm, left=2cm, right=2cm, headheight=14pt}
+\geometry{top=1.9cm, bottom=1.9cm, left=1.9cm, right=1.9cm, headheight=19pt, headsep=7pt, footskip=20pt}
 
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{icomma}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[table]{xcolor}
 \usepackage{graphicx}
 \usepackage{caption}
 \usepackage{subcaption}
 \usepackage{microtype}
-\usepackage{xcolor}
 \usepackage{cite}
 \usepackage{listings}
-\usepackage{setspace}
-\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[nobottomtitles*]{titlesec}
 \usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hyphens]{url}
 \usepackage{hyperref}
+
+% Paleta acadêmica discreta (legível tanto em tela quanto em impressão P&B)
+\definecolor{accent}{HTML}{1B3A5C}
+\definecolor{boxbg}{HTML}{F4F6F9}
+\definecolor{tblhead}{HTML}{EBF0F6}
+\definecolor{rulecolor}{HTML}{CBD5E1}
+\definecolor{muted}{HTML}{4A5568}
+\definecolor{codecomment}{HTML}{52606D}
 
 \hypersetup{
     colorlinks=true,
-    linkcolor=blue!70!black,
-    citecolor=blue!70!black,
-    urlcolor=blue!70!black
+    linkcolor=accent,
+    citecolor=accent,
+    urlcolor=accent,
+    pdftitle={Relatório Técnico -- Trabalho 2 de Inteligência Artificial},
+    pdfauthor={João Vitor Lobato Romualdo; Ahmed Amer Hachem}
 }
 
-\captionsetup{font=small, labelfont=bf, skip=4pt}
-\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
-\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+% Tipografia de títulos e seções
+\titleformat{\section}
+    {\large\bfseries\color{accent}}
+    {\thesection}{0.6em}{}[\vspace{2pt}{\color{rulecolor}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{5pt plus 1pt}
+
+\titleformat{\subsection}
+    {\normalsize\bfseries\color{accent!90!black}}
+    {\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+
+\titlespacing*{\paragraph}{0pt}{5pt plus 1pt minus 1pt}{0.5em}
+
+% Espaçamento de parágrafos e proteção contra viúvas/órfãs
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus 1pt minus 0.5pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+% Listas mais compactas e uniformes
+\setlist[itemize]{leftmargin=1.4em, itemsep=2pt, topsep=3pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=2pt, topsep=3pt, parsep=0pt}
+
+% Legendas, tabelas e flutuantes
+\captionsetup{font=small, labelfont={bf,color=accent}, skip=4pt}
+\captionsetup[sub]{font=footnotesize, labelfont=bf, skip=3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{7pt plus 2pt minus 2pt}
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
 
+% Cabeçalho e rodapé
 \pagestyle{fancy}
 \fancyhf{}
-\lhead{\small Relatório Técnico -- Trabalho 2}
-\rhead{\small CEFET-MG -- Inteligência Artificial (2026/2)}
-\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulecolor}\leaders\hrule height \headrulewidth\hfill}}
+\lhead{\footnotesize\color{muted} Relatório Técnico -- Trabalho 2}
+\rhead{\footnotesize\color{muted} CEFET-MG -- Inteligência Artificial (2026/2)}
+\cfoot{\footnotesize\color{muted} Página \thepage\ de \pageref{LastPage}}
 
-\title{\textbf{Aprendizado Supervisionado e Meta-heurísticas Bioinspiradas na Base \textit{Breast Cancer Wisconsin (Diagnostic)}: Classificação e Seleção de Atributos (Problema 13)}}
-
-\author{
-    \textbf{João Vitor Lobato Romualdo}\thanks{E-mail: \texttt{joaovitorlobatoromualdo16@gmail.com}} \quad
-    \textbf{Ahmed Amer Hachem}\thanks{E-mail: \texttt{ahmedahachem@gmail.com}} \\[0.3cm]
-    \small Centro Federal de Educação Tecnológica de Minas Gerais (CEFET-MG) -- Campus Divinópolis \\
-    \small Disciplina: Inteligência Artificial (G05IART0.02), semestre 2026/2 -- Professor: Tiago Alves de Oliveira
+\fancypagestyle{firstpage}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \cfoot{\footnotesize\color{muted} Página \thepage\ de \pageref{LastPage}}
 }
 
-\date{22 de novembro de 2026}
+% Estilo de blocos de código com suporte a acentos UTF-8
+\lstset{
+    language=bash,
+    basicstyle=\footnotesize\ttfamily,
+    commentstyle=\itshape\color{codecomment},
+    backgroundcolor=\color{boxbg},
+    frame=leftline,
+    framerule=2.2pt,
+    rulecolor=\color{accent},
+    framesep=6pt,
+    xleftmargin=8pt,
+    columns=fullflexible,
+    keepspaces=true,
+    aboveskip=5pt,
+    belowskip=5pt,
+    literate=
+        {á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1
+        {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1
+        {ó}{{\'o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1
+        {ú}{{\'u}}1 {ç}{{\c{c}}}1
+        {Á}{{\'A}}1 {Ã}{{\~A}}1 {É}{{\'E}}1 {Í}{{\'I}}1
+        {Ó}{{\'O}}1 {Õ}{{\~O}}1 {Ú}{{\'U}}1 {Ç}{{\c{C}}}1
+}
+
+% Bibliografia compacta em estilo acadêmico (footnotesize)
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+    \oldthebibliography{#1}%
+    \footnotesize
+    \setlength{\itemsep}{2pt}%
+    \setlength{\parskip}{0pt}%
+}
 
 \begin{document}
+\thispagestyle{firstpage}
 
-\maketitle
+% Cabeçalho editorial da primeira página
+\noindent{\color{accent}\rule{\textwidth}{1.6pt}}\\[5pt]
+{\centering
+    {\footnotesize\sffamily\bfseries\color{accent} CEFET-MG -- CAMPUS DIVINÓPOLIS \quad$\cdot$\quad INTELIGÊNCIA ARTIFICIAL (G05IART0.02) \quad$\cdot$\quad 2026/2}\\[6pt]
+    {\fontsize{12.5}{15.5}\selectfont\bfseries Aprendizado Supervisionado e Meta-heurísticas Bioinspiradas na Base\\[2pt]
+    \textit{Breast Cancer Wisconsin (Diagnostic)}: Classificação e Seleção de Atributos}\\[7pt]
+    \begin{tabular}{@{}c@{\hspace{1.8cm}}c@{}}
+        \textbf{João Vitor Lobato Romualdo} & \textbf{Ahmed Amer Hachem} \\
+        {\footnotesize\texttt{joaovitorlobatoromualdo16@gmail.com}} & {\footnotesize\texttt{ahmedahachem@gmail.com}}
+    \end{tabular}\\[5pt]
+    {\footnotesize\color{muted} Professor: Tiago Alves de Oliveira \quad$\cdot$\quad Problema 13 (Apêndice A) \quad$\cdot$\quad 22 de novembro de 2026}\par
+}
+\vspace{3pt}
+\noindent{\color{rulecolor}\rule{\textwidth}{0.6pt}}
 
-\begin{abstract}
-\noindent
-Este relatório descreve as duas partes do Trabalho 2 de Inteligência Artificial, ambas sobre a base \textit{Breast Cancer Wisconsin (Diagnostic)} do repositório UCI (569 amostras e 30 atributos numéricos). Na Parte 1, cinco classificadores (Árvore de Decisão, KNN, SVM, Random Forest e AdaBoost) foram ajustados por busca em grade com validação cruzada estratificada em 5 partições, sempre dentro de um \textit{pipeline} que impede o vazamento de dados entre treino e validação. O SVM com kernel RBF e atributos padronizados obteve o maior F1-macro na validação cruzada ($0,9741 \pm 0,0100$) e, no conjunto de teste, empatou com Random Forest e AdaBoost (F1-macro de 0,9713, com 111 acertos em 114 amostras). Sem padronização, o F1-macro de validação do KNN caiu de 0,9713 para 0,9335. Na Parte 2, o Problema 13 da lista do edital (seleção de atributos por máscara binária) foi resolvido com três meta-heurísticas implementadas sem bibliotecas de otimização: Algoritmo Genético, PSO Binário e CLONALG. Em 10 execuções com orçamento de 1.000 avaliações da função objetivo, os três superaram a busca aleatória (Wilcoxon, $p = 0,002$) e reduziram o número médio de atributos de 30 para valores entre 8,6 e 9,4, sem diferença significativa entre si (Kruskal-Wallis, $p = 0,59$). O PSO Binário teve a maior média da função objetivo ($0,9662 \pm 0,0048$).
-\\[0.2cm]
-\textbf{Palavras-chave:} classificação supervisionada, seleção de atributos, meta-heurísticas, Algoritmo Genético, PSO Binário, CLONALG, câncer de mama.
-\end{abstract}
+\vspace{6pt}
+\noindent%
+{\color{accent}\vrule width 2.5pt}%
+\colorbox{boxbg}{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2.5pt\relax}
+        \vspace{2pt}
+        {\footnotesize\sffamily\bfseries\color{accent} RESUMO}\\[3pt]
+        {\small Este relatório descreve as duas partes do Trabalho 2 de Inteligência Artificial, ambas sobre a base \textit{Breast Cancer Wisconsin (Diagnostic)} do repositório UCI (569 amostras e 30 atributos numéricos). Na Parte~1, cinco classificadores (Árvore de Decisão, KNN, SVM, Random Forest e AdaBoost) foram ajustados por busca em grade com validação cruzada estratificada em 5 partições, sempre dentro de um \textit{pipeline} que impede o vazamento de dados entre treino e validação. O SVM com kernel RBF e atributos padronizados obteve o maior F1-macro na validação cruzada ($0,9741 \pm 0,0100$) e, no conjunto de teste, empatou com Random Forest e AdaBoost (F1-macro de 0,9713, com 111 acertos em 114 amostras). Sem padronização, o F1-macro de validação do KNN caiu de 0,9713 para 0,9335. Na Parte~2, o Problema~13 da lista do edital (seleção de atributos por máscara binária) foi resolvido com três meta-heurísticas implementadas do zero: Algoritmo Genético (AG), PSO Binário (BPSO) e CLONALG. Em 10 execuções com orçamento estrito de 1.000 avaliações da função objetivo, os três métodos superaram a busca aleatória (Wilcoxon, $p = 0,002$) e reduziram o número médio de atributos de 30 para valores entre 8,6 e 9,4, sem diferença significativa entre si (Kruskal-Wallis, $p = 0,59$). O PSO Binário atingiu a maior média da função objetivo ($0,9662 \pm 0,0048$) e o menor tempo médio de execução ($77,5\text{ s}$).}\\[4pt]
+        {\small\textbf{\color{accent}Palavras-chave:} classificação supervisionada, seleção de atributos, meta-heurísticas, Algoritmo Genético, PSO Binário, CLONALG, câncer de mama.}
+        \vspace{2pt}
+    \end{minipage}%
+}
 
 \section{Introdução}
 \label{sec:intro}
 
-Este relatório documenta o Trabalho 2 da disciplina Inteligência Artificial do CEFET-MG, Campus Divinópolis, no semestre 2026/2. O trabalho tem duas partes que usam a mesma base de dados. A Parte 1 compara cinco classificadores supervisionados na tarefa de separar tumores mamários benignos e malignos a partir de medidas de núcleos celulares. A Parte 2 trata a escolha de quais dessas medidas usar como um problema de otimização combinatória, o Problema 13 da lista do edital, e o resolve com três meta-heurísticas bioinspiradas.
+Este relatório documenta o Trabalho 2 da disciplina Inteligência Artificial do CEFET-MG, Campus Divinópolis, no semestre 2026/2. O trabalho compreende duas investigações integradas sobre a mesma base de dados. A Parte~1 compara cinco classificadores supervisionados na tarefa de separar tumores mamários benignos e malignos a partir de medidas de núcleos celulares. A Parte~2 trata a escolha de quais dessas medidas usar como um problema de otimização combinatória -- o Problema~13 da lista oficial do edital -- e o resolve com três meta-heurísticas bioinspiradas.
 
-A base escolhida foi a \textit{Breast Cancer Wisconsin (Diagnostic)}~\cite{wolberg1995breast}. Ela é pequena o bastante para que uma validação cruzada em 5 partições leve menos de um segundo, o que permitiu testar todas as combinações das grades de hiperparâmetros na Parte 1 e milhares de avaliações da função objetivo na Parte 2. Ao mesmo tempo, tem duas propriedades que tornam a comparação informativa: atributos em escalas muito diferentes, que afetam os classificadores baseados em distância, e grupos de atributos quase redundantes, que dão sentido à seleção de atributos.
+A base escolhida foi a \textit{Breast Cancer Wisconsin (Diagnostic)}~\cite{wolberg1995breast}. Ela é pequena o bastante para que uma validação cruzada em 5 partições leve menos de um segundo, permitindo testar todas as combinações das grades de hiperparâmetros na Parte~1 e milhares de avaliações da função objetivo na Parte~2. Ao mesmo tempo, possui duas propriedades que tornam a comparação informativa: atributos em escalas muito distintas, que afetam os classificadores baseados em distância, e grupos de atributos altamente redundantes, que justificam a seleção de atributos.
 
-A Seção~\ref{sec:supervisionado} cobre a Parte 1 e responde às quatro perguntas obrigatórias sobre ela. As Seções~\ref{sec:metaheuristicas} e~\ref{sec:experimentos} tratam da formulação do Problema 13, dos três algoritmos e da comparação experimental. A Seção~\ref{sec:conclusao} discute as conclusões e a Seção~\ref{sec:reproducibilidade} explica como reproduzir os experimentos. Todos os números citados vêm de tabelas geradas pelos scripts do repositório (\texttt{results/tables/}).
+A Seção~\ref{sec:supervisionado} cobre a Parte~1 e responde às quatro perguntas obrigatórias sobre ela. As Seções~\ref{sec:metaheuristicas} e~\ref{sec:experimentos} tratam da formulação do Problema~13, dos três algoritmos bioinspirados e da comparação experimental. A Seção~\ref{sec:conclusao} discute as conclusões e trabalhos futuros, e a Seção~\ref{sec:reproducibilidade} detalha como reproduzir os experimentos. Todos os valores reportados provêm de tabelas geradas automaticamente pelos scripts do repositório (\texttt{results/tables/}), disponível em \url{https://github.com/joaovitor3105/trabalho-ia-2026}.
 
-\subsection*{Identificação do grupo}
-
-O trabalho foi feito em dupla. A Tabela~\ref{tab:grupo} lista os integrantes e a parte do código e do relatório pela qual cada um respondeu. O código-fonte, os dados e o histórico de desenvolvimento estão em \url{https://github.com/joaovitor3105/trabalho-ia-2026}.
-
-\begin{table}[!h]
+\begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Integrantes do grupo e responsabilidades.}
+\caption{Integrantes do grupo e divisão de responsabilidades no código e no relatório.}
 \label{tab:grupo}
-\begin{tabularx}{\textwidth}{l l X}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
 \toprule
+\rowcolor{tblhead}
 \textbf{Integrante} & \textbf{GitHub} & \textbf{Responsabilidades} \\
 \midrule
-João Vitor Lobato Romualdo & \texttt{joaovitor3105} & Ingestão dos dados e análise exploratória; Random Forest e AdaBoost; avaliador do Problema 13; Algoritmo Genético; protocolo experimental da Parte 2; Seções 3 a 6 do relatório. \\
-Ahmed Amer Hachem & \texttt{HachemAhmed} & Pré-processamento e protocolo de validação; Árvore de Decisão, KNN e SVM; PSO Binário; CLONALG; testes automatizados; Seções 1 e 2 do relatório. \\
+João Vitor Lobato Romualdo & \texttt{joaovitor3105} & Ingestão dos dados e análise exploratória; Random Forest e AdaBoost; avaliador do Problema~13; Algoritmo Genético; protocolo experimental da Parte~2; Seções~3 a 6 do relatório. \\
+Ahmed Amer Hachem & \texttt{HachemAhmed} & Pré-processamento e protocolo de validação; Árvore de Decisão, KNN e SVM; PSO Binário; CLONALG; testes automatizados; Seções~1 e 2 do relatório. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -95,73 +184,74 @@ Ahmed Amer Hachem & \texttt{HachemAhmed} & Pré-processamento e protocolo de val
 
 \subsection{Base de dados: origem, licença e características}
 
-A base está no \textit{UCI Machine Learning Repository} com o identificador 17 (DOI \href{https://doi.org/10.24432/C5DW2B}{10.24432/C5DW2B}) e foi criada por W.~H.~Wolberg, W.~N.~Street e O.~L.~Mangasarian, da Universidade de Wisconsin~\cite{wolberg1995breast, street1993nuclear}. É distribuída sob a licença Creative Commons Attribution 4.0 (CC BY 4.0), que permite uso e redistribuição desde que os autores sejam citados. Por isso o arquivo original \texttt{wdbc.data} está versionado em \texttt{data/raw/}.
+A base está no \textit{UCI Machine Learning Repository} com o identificador 17 (DOI \href{https://doi.org/10.24432/C5DW2B}{10.24432/C5DW2B}) e foi criada por W.~H.~Wolberg, W.~N.~Street e O.~L.~Mangasarian, da Universidade de Wisconsin~\cite{wolberg1995breast, street1993nuclear}. É distribuída sob a licença Creative Commons Attribution 4.0 (CC BY 4.0), que permite uso e redistribuição mediante citação dos autores originais. Por isso, o arquivo bruto \texttt{wdbc.data} encontra-se versionado em \texttt{data/raw/}.
 
 Cada uma das 569 amostras corresponde a uma imagem digitalizada de punção aspirativa por agulha fina (PAAF) de um nódulo mamário. Os núcleos celulares visíveis na imagem foram delimitados e, para cada núcleo, mediram-se dez características: raio, textura, perímetro, área, suavidade, compacidade, concavidade, pontos côncavos, simetria e dimensão fractal. Os 30 atributos da base resumem essas medidas por imagem de três formas: a média (sufixo \texttt{\_mean}), o erro padrão (\texttt{\_se}) e a média dos três maiores valores (\texttt{\_worst}). A coluna de identificação foi descartada. O alvo é o diagnóstico, com 357 casos benignos (62,74\%) e 212 malignos (37,26\%); a classe maligna foi tratada como positiva em todas as métricas. Não há valores ausentes nem registros duplicados.
 
 \subsection{Justificativa da escolha}
 
-Três características da base pesaram na escolha. A primeira é a escala. A média de \texttt{area\_worst} é 880,6, enquanto a de \texttt{fractal\_dimension\_se} é 0,0038, uma razão de cerca de $2,3 \times 10^5$ (Figura~\ref{fig:eda_escala}). Isso permite medir, em vez de apenas supor, o efeito da padronização sobre KNN e SVM. A segunda é a redundância: 21 dos 435 pares de atributos têm correlação de Pearson com módulo acima de 0,9, e o maior valor é $r = 0,998$, entre \texttt{radius\_mean} e \texttt{perimeter\_mean} (Figura~\ref{fig:eda_corr}). Raio, perímetro e área carregam quase a mesma informação, e é essa redundância que dá à seleção de atributos da Parte 2 uma resposta não trivial. A terceira é o tamanho: com 569 amostras, cada configuração é avaliada rapidamente, o que torna viáveis tanto as buscas em grade da Parte 1 quanto as 1.000 avaliações por execução da Parte 2. O desbalanceamento é moderado (cerca de 1,7 caso benigno para cada maligno) e foi tratado com estratificação e métricas de média macro, sem reamostragem.
+Três características da base pesaram na escolha. A primeira é a escala: a média de \texttt{area\_worst} é 880,6, enquanto a de \texttt{fractal\_dimension\_se} é 0,0038, uma razão de cerca de $2,3 \times 10^5$ (Figura~\ref{fig:eda_escala}). Isso permite medir empiricamente o efeito da padronização sobre KNN e SVM. A segunda é a redundância: 21 dos 435 pares de atributos têm correlação de Pearson com módulo acima de 0,9, e o maior valor é $r = 0,998$, entre \texttt{radius\_mean} e \texttt{perimeter\_mean} (Figura~\ref{fig:eda_corr}). Raio, perímetro e área carregam quase a mesma informação, conferindo à seleção de atributos da Parte~2 uma resposta não trivial. A terceira é o tamanho: com 569 amostras, cada configuração é avaliada rapidamente, viabilizando tanto as buscas em grade da Parte~1 quanto as 1.000 avaliações por execução da Parte~2. O desbalanceamento é moderado (cerca de 1,7 caso benigno para cada maligno) e foi tratado com estratificação e métricas de média macro, sem reamostragem.
 
 \subsection{Análise exploratória}
 
 \begin{figure}[htbp]
     \centering
-    \begin{subfigure}[b]{0.44\textwidth}
+    \begin{subfigure}[b]{0.52\textwidth}
         \centering
-        \includegraphics[height=5.4cm]{figures/eda_scale_discrepancy.png}
+        \includegraphics[height=6.2cm,keepaspectratio]{figures/eda_scale_discrepancy.png}
         \caption{Mínimo, máximo e média de cada atributo (escala log).}
         \label{fig:eda_escala}
     \end{subfigure}
     \hfill
-    \begin{subfigure}[b]{0.52\textwidth}
+    \begin{subfigure}[b]{0.46\textwidth}
         \centering
-        \includegraphics[height=5.4cm]{figures/eda_correlation_heatmap.png}
+        \includegraphics[height=6.2cm,keepaspectratio]{figures/eda_correlation_heatmap.png}
         \caption{Correlação de Pearson entre os 30 atributos.}
         \label{fig:eda_corr}
     \end{subfigure}
-    \caption{Escala e correlação dos atributos na base completa (569 amostras).}
+    \caption{Discrepância de escalas e matriz de correlação dos atributos na base completa (569 amostras).}
     \label{fig:eda}
 \end{figure}
 
-A Figura~\ref{fig:eda_dist} mostra as distribuições dos dez atributos \texttt{\_mean} separadas por classe. Os atributos de tamanho (raio, perímetro e área) e os de contorno (concavidade e pontos côncavos) separam bem as classes: os casos malignos se concentram em valores maiores, com pouca sobreposição. Em \texttt{smoothness\_mean}, \texttt{symmetry\_mean} e \texttt{fractal\_dimension\_mean}, as duas distribuições quase coincidem. A correlação de cada atributo com o alvo confirma essa leitura. Os maiores valores são os de \texttt{concave\_points\_worst} ($r = 0,79$), \texttt{perimeter\_worst} ($0,78$) e \texttt{concave\_points\_mean} ($0,78$), enquanto \texttt{symmetry\_se}, \texttt{texture\_se} e \texttt{fractal\_dimension\_mean} têm $|r| < 0,02$. Isoladamente, esses três últimos dizem pouco sobre o diagnóstico.
+A Figura~\ref{fig:eda_dist} mostra as distribuições dos dez atributos \texttt{\_mean} separadas por classe. Os atributos de tamanho (raio, perímetro e área) e os de contorno (concavidade e pontos côncavos) separam bem as classes: os casos malignos se concentram em valores maiores, com pouca sobreposição. Em \texttt{smoothness\_mean}, \texttt{symmetry\_mean} e \texttt{fractal\_dimension\_mean}, as duas distribuições quase coincidem. A correlação de cada atributo com o alvo confirma essa leitura: os maiores valores são os de \texttt{concave\_points\_worst} ($r = 0,79$), \texttt{perimeter\_worst} ($0,78$) e \texttt{concave\_points\_mean} ($0,78$), enquanto \texttt{symmetry\_se}, \texttt{texture\_se} e \texttt{fractal\_dimension\_mean} têm $|r| < 0,02$.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\textwidth]{figures/eda_feature_distributions.png}
-    \caption{Histogramas e densidades dos dez atributos \texttt{\_mean} por diagnóstico. O valor $r$ no título de cada painel é a correlação com o alvo (maligno $=1$).}
+    \includegraphics[width=0.96\textwidth]{figures/eda_feature_distributions.png}
+    \caption{Histogramas e densidades dos dez atributos \texttt{\_mean} por diagnóstico. O valor $r$ em cada painel indica a correlação com o alvo (maligno $= 1$).}
     \label{fig:eda_dist}
 \end{figure}
 
-Pelo critério de Tukey (1,5 vez o intervalo interquartil), 171 das 569 amostras têm ao menos um valor extremo. O atributo com mais casos é \texttt{area\_se}, com 65 amostras (11,4\%), e todas as 65 são malignas. Como são medições plausíveis e carregam informação sobre a classe, nenhum valor extremo foi removido ou truncado. As 13 amostras com concavidade e pontos côncavos iguais a zero também foram mantidas: todas são benignas, e o zero indica um contorno sem reentrâncias, não um dado faltante. Os \textit{boxplots} por classe dos 30 atributos estão em \texttt{results/figures/eda\_boxplots\_outliers.png}.
+Pelo critério de Tukey ($1,5\times$ o intervalo interquartil), 171 das 569 amostras têm ao menos um valor extremo. O atributo com mais casos é \texttt{area\_se}, com 65 amostras (11,4\%), todas malignas. Como são medições plausíveis e carregam informação diagnóstica, nenhum valor extremo foi removido ou truncado. As 13 amostras com concavidade e pontos côncavos iguais a zero também foram mantidas: todas são benignas, indicando um contorno sem reentrâncias. Os \textit{boxplots} completos por classe estão em \texttt{results/figures/eda\_boxplots\_outliers.png}.
 
 \subsection{Pré-processamento e protocolo de validação}
 
-As etapas abaixo foram ordenadas para que nenhuma estatística do conjunto de teste, ou das partições de validação, entre no ajuste dos modelos (código em \texttt{src/supervised/preprocess.py} e \texttt{evaluate.py}).
+As etapas abaixo foram ordenadas para que nenhuma estatística do conjunto de teste, ou das partições de validação, entre no ajuste dos modelos (código em \texttt{src/supervised/preprocess.py} e \texttt{evaluate.py}):
 
 \begin{enumerate}
-    \item \textbf{Divisão treino/teste antes de qualquer transformação.} A função \texttt{train\_test\_split} separou 20\% da base para teste, com estratificação pela classe e semente 42. O treino ficou com 455 amostras (170 malignas, 37,36\%) e o teste com 114 (42 malignas, 36,84\%). Essa mesma partição é usada pelo avaliador da Parte 2.
-    \item \textbf{Validação cruzada apenas no treino.} Usou-se \texttt{StratifiedKFold} com 5 partições, embaralhamento e semente 42. Os índices foram gerados uma vez e reutilizados por todos os modelos e configurações, de modo que todos são comparados nas mesmas partições. Cada partição tem 364 amostras de treino e 91 de validação, ambas com 37,36\% de malignos.
-    \item \textbf{Transformações dentro do \textit{pipeline}.} Um \texttt{ColumnTransformer} aplica \texttt{SimpleImputer} (mediana) e \texttt{StandardScaler}, seguidos do classificador, em um único \texttt{Pipeline} do scikit-learn~\cite{pedregosa2011scikit}. Como o \textit{pipeline} inteiro é passado ao \texttt{GridSearchCV}, a mediana, a média e o desvio-padrão são recalculados no treino de cada partição e, no ajuste final, em todo o conjunto de treino. O imputador não altera os dados atuais, que não têm valores ausentes, mas foi mantido para que o \textit{pipeline} aceite dados novos incompletos. Na Árvore de Decisão, no Random Forest e no AdaBoost o \texttt{StandardScaler} foi omitido: as divisões dessas árvores comparam um atributo com um limiar, e uma transformação afim do atributo apenas desloca esse limiar. Sem padronização, os limiares ficam nas unidades originais das medidas.
-    \item \textbf{Seleção e teste.} Em cada modelo, a configuração escolhida foi a de maior F1-macro médio nas 5 partições, com empates resolvidos pela ordem da grade. O conjunto de teste foi usado uma única vez, depois que o modelo escolhido foi reajustado em todo o treino.
+    \item \textbf{Divisão treino/teste antes de qualquer transformação.} A função \texttt{train\_test\_split} separou 20\% da base para teste, com estratificação pela classe e semente 42. O treino ficou com 455 amostras (170 malignas, 37,36\%) e o teste com 114 (42 malignas, 36,84\%). Essa mesma partição é usada pelo avaliador da Parte~2.
+    \item \textbf{Validação cruzada apenas no treino.} Usou-se \texttt{StratifiedKFold} com 5 partições, embaralhamento e semente 42. Os índices foram gerados uma vez e reutilizados por todos os modelos e configurações, garantindo comparação nas mesmas partições (364 amostras de treino e 91 de validação por dobra, com 37,36\% de malignos).
+    \item \textbf{Transformações dentro do \textit{pipeline}.} Um \texttt{ColumnTransformer} aplica \texttt{SimpleImputer} (mediana) e \texttt{StandardScaler}, seguidos do classificador, em um único \texttt{Pipeline} do scikit-learn~\cite{pedregosa2011scikit}. Como o \textit{pipeline} inteiro é passado ao \texttt{GridSearchCV}, a mediana, a média e o desvio-padrão são recalculados no treino de cada partição e, no ajuste final, em todo o conjunto de treino. O imputador não altera os dados atuais, mas prepara o \textit{pipeline} para entradas incompletas. Na Árvore de Decisão, no Random Forest e no AdaBoost o \texttt{StandardScaler} foi omitido para manter os limiares das divisões nas unidades originais das medidas.
+    \item \textbf{Seleção e teste.} Em cada modelo, escolheu-se a configuração de maior F1-macro médio nas 5 partições (empates resolvidos pela ordem da grade). O conjunto de teste foi avaliado uma única vez, após o reajuste do modelo escolhido em todo o treino.
 \end{enumerate}
 
-Foram registradas a acurácia, a precisão, a revocação e o F1 em média macro, além da ROC-AUC, calculada a partir da saída contínua do modelo (\texttt{decision\_function} ou \texttt{predict\_proba}). O F1-macro foi o critério de seleção porque dá o mesmo peso às duas classes, o que a acurácia não faz quando 63\% dos casos são benignos. A matriz de confusão de validação soma as cinco partições de validação; como cada amostra de treino é validada exatamente uma vez, ela totaliza 455 casos.
+Foram registradas a acurácia, a precisão, a revocação e o F1 em média macro, além da ROC-AUC calculada a partir da saída contínua do modelo (\texttt{decision\_function} ou \texttt{predict\_proba}). O F1-macro foi adotado como critério de seleção porque atribui peso igual às duas classes. A matriz de confusão de validação soma as cinco partições de validação (totalizando as 455 amostras de treino).
 
 \subsection{Modelos e hiperparâmetros}
 
-Os cinco classificadores pedidos no edital cobrem quatro famílias: árvore de decisão (CART~\cite{breiman1984classification}), vizinhos mais próximos~\cite{cover1967nearest}, máquina de vetores de suporte~\cite{cortes1995support} e dois métodos de comitê, Random Forest (\textit{bagging})~\cite{breiman2001random} e AdaBoost (\textit{boosting})~\cite{freund1997decision}. A Tabela~\ref{tab:p1_grades} mostra as grades investigadas e a configuração escolhida para cada um. Os demais parâmetros ficaram nos valores padrão do scikit-learn: KNN com pesos uniformes e distância euclidiana, SVM com $\gamma = $ \texttt{'scale'} e AdaBoost com tocos de decisão (árvores de profundidade 1) como estimador base. Árvore, Random Forest e AdaBoost usaram semente 42. No KNN e no SVM, a presença do \texttt{StandardScaler} entrou na busca como mais uma opção, o que permitiu medir seu efeito (Seção~\ref{sec:p1_discussao}).
+Os cinco classificadores cobrem quatro famílias: árvore de decisão (CART~\cite{breiman1984classification}), vizinhos mais próximos~\cite{cover1967nearest}, máquina de vetores de suporte~\cite{cortes1995support} e dois comitês, Random Forest (\textit{bagging})~\cite{breiman2001random} e AdaBoost (\textit{boosting})~\cite{freund1997decision}. A Tabela~\ref{tab:p1_grades} detalha as grades investigadas e as configurações escolhidas. Os demais parâmetros permaneceram nos padrões do scikit-learn: KNN com pesos uniformes e distância euclidiana, SVM com $\gamma = \texttt{'scale'}$ e AdaBoost com tocos de decisão (profundidade 1). Árvore, Random Forest e AdaBoost usaram semente 42. No KNN e no SVM, a inclusão do \texttt{StandardScaler} entrou na busca como opção adicional para quantificar seu impacto (Seção~\ref{sec:p1_discussao}).
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Grades de hiperparâmetros e configuração escolhida pelo F1-macro de validação cruzada.}
+\caption{Grades de hiperparâmetros investigadas e configuração escolhida pelo F1-macro de validação cruzada.}
 \label{tab:p1_grades}
-\begin{tabularx}{\textwidth}{l X c l}
+\begin{tabularx}{\textwidth}{@{}l X c l@{}}
 \toprule
+\rowcolor{tblhead}
 \textbf{Modelo} & \textbf{Hiperparâmetros investigados} & \textbf{Config.} & \textbf{Escolhida} \\
 \midrule
-Árvore de Decisão & \texttt{criterion} $\in$ \{gini, entropy\}; \texttt{max\_depth} $\in$ \{1, \dots, 8, 10, None\} & 20 & entropy, profundidade 4 \\
+Árvore de Decisão & \texttt{criterion} $\in$ \{gini, entropy\}; \texttt{max\_depth} $\in$ \{1, \dots, 8, 10, None\} & 20 & entropy, prof. 4 \\
 KNN & $k \in$ \{3, 5, 7, 11, 15\}; com e sem padronização & 10 & $k = 3$, padronizado \\
 SVM & kernel $\in$ \{linear, RBF\}; $C \in$ \{0,1; 1; 10\}; com e sem padronização & 12 & RBF, $C = 10$, padronizado \\
 Random Forest & \texttt{n\_estimators} $\in$ \{25, 50, 100, 200\}; \texttt{max\_depth} $\in$ \{3, 5, 8, None\}; \texttt{max\_features} $\in$ \{sqrt, log2\} & 32 & 100 árvores, prof. 5, sqrt \\
@@ -170,19 +260,20 @@ AdaBoost & \texttt{n\_estimators} $\in$ \{25, 50, 100, 200\}; \texttt{learning\_
 \end{tabularx}
 \end{table}
 
-As curvas de ajuste de cada grade estão em \texttt{results/figures/p1\_tuning\_*.png}. Na árvore, a configuração escolhida ficou 1,5 ponto percentual de F1 acima da segunda colocada, e profundidades maiores pioraram a validação (0,913 sem limite de profundidade com entropia), um sinal de sobreajuste. No KNN, $k = 3$ e $k = 7$ ficaram separados por menos de meio ponto.
+As curvas de ajuste de cada grade estão em \texttt{results/figures/p1\_tuning\_*.png}. Na árvore, a configuração escolhida ficou 1,5 ponto percentual de F1 acima da segunda colocada, e profundidades maiores degradaram a validação (0,913 sem limite de profundidade com entropia), caracterizando sobreajuste. No KNN, $k = 3$ e $k = 7$ ficaram separados por menos de meio ponto percentual.
 
 \subsection{Resultados}
 
-A Tabela~\ref{tab:p1_cv} traz a média e o desvio-padrão das métricas nas 5 partições de validação, e a Tabela~\ref{tab:p1_teste} traz o desempenho no conjunto de teste. A Figura~\ref{fig:p1_cm} mostra as matrizes de confusão dos cinco modelos nas duas situações.
+A Tabela~\ref{tab:p1_cv} apresenta a média e o desvio-padrão das métricas nas 5 partições de validação, e a Tabela~\ref{tab:p1_teste} reúne o desempenho no conjunto de teste. A Figura~\ref{fig:p1_cm} exibe as matrizes de confusão dos cinco modelos nos dois cenários.
 
 \begin{table}[htbp]
 \centering
 \footnotesize
 \caption{Validação cruzada estratificada (5 partições do treino, média $\pm$ desvio-padrão). Em negrito, o melhor valor de cada coluna.}
 \label{tab:p1_cv}
-\begin{tabular}{lccccc}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
+\rowcolor{tblhead}
 \textbf{Modelo} & \textbf{Acurácia} & \textbf{Precisão} & \textbf{Revocação} & \textbf{F1-macro} & \textbf{ROC-AUC} \\
 \midrule
 Árvore de Decisão & $0,9385 \pm 0,0184$ & $0,9406 \pm 0,0145$ & $0,9283 \pm 0,0254$ & $0,9332 \pm 0,0210$ & $0,9391 \pm 0,0362$ \\
@@ -191,7 +282,7 @@ SVM & $\mathbf{0,9758} \pm 0,0092$ & $0,9753 \pm 0,0083$ & $\mathbf{0,9736} \pm 
 Random Forest & $0,9670 \pm 0,0233$ & $0,9668 \pm 0,0236$ & $0,9630 \pm 0,0266$ & $0,9646 \pm 0,0251$ & $0,9882 \pm 0,0087$ \\
 AdaBoost & $0,9714 \pm 0,0098$ & $0,9733 \pm 0,0119$ & $0,9665 \pm 0,0121$ & $0,9693 \pm 0,0106$ & $\mathbf{0,9954} \pm 0,0043$ \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 \begin{table}[htbp]
@@ -199,8 +290,9 @@ AdaBoost & $0,9714 \pm 0,0098$ & $0,9733 \pm 0,0119$ & $0,9665 \pm 0,0121$ & $0,
 \footnotesize
 \caption{Conjunto de teste (114 amostras, 42 malignas), avaliado uma única vez. FN: malignos classificados como benignos; FP: benignos classificados como malignos.}
 \label{tab:p1_teste}
-\begin{tabular}{lccccccc}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
 \toprule
+\rowcolor{tblhead}
 \textbf{Modelo} & \textbf{Acurácia} & \textbf{Precisão} & \textbf{Revocação} & \textbf{F1-macro} & \textbf{ROC-AUC} & \textbf{FN} & \textbf{FP} \\
 \midrule
 Árvore de Decisão & 0,9298 & 0,9500 & 0,9048 & 0,9211 & 0,9431 & 8 & 0 \\
@@ -209,13 +301,13 @@ SVM & \textbf{0,9737} & \textbf{0,9800} & \textbf{0,9643} & \textbf{0,9713} & 0,
 Random Forest & \textbf{0,9737} & \textbf{0,9800} & \textbf{0,9643} & \textbf{0,9713} & \textbf{0,9950} & \textbf{3} & \textbf{0} \\
 AdaBoost & \textbf{0,9737} & \textbf{0,9800} & \textbf{0,9643} & \textbf{0,9713} & 0,9861 & \textbf{3} & \textbf{0} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\textwidth]{figures/p1_confusion_matrices.png}
-    \caption{Matrizes de confusão dos cinco modelos. Linha superior: soma das 5 partições de validação (455 amostras de treino). Linha inferior: conjunto de teste (114 amostras). Linhas da matriz: classe real; colunas: classe prevista.}
+    \caption{Matrizes de confusão dos cinco modelos. Linha superior: soma das 5 partições de validação (455 amostras de treino). Linha inferior: conjunto de teste (114 amostras). Linhas: classe real; colunas: classe prevista.}
     \label{fig:p1_cm}
 \end{figure}
 
@@ -223,29 +315,28 @@ AdaBoost & \textbf{0,9737} & \textbf{0,9800} & \textbf{0,9643} & \textbf{0,9713}
 \label{sec:p1_discussao}
 
 \paragraph{(a) Qual modelo teve o melhor desempenho e segundo qual métrica?}
-Pelo critério definido antes dos experimentos, o F1-macro médio na validação cruzada, o melhor modelo foi o SVM com kernel RBF, $C = 10$ e atributos padronizados: $0,9741 \pm 0,0100$. Ele também teve a maior acurácia de validação (0,9758). A vantagem, porém, é pequena. KNN (0,9713) e AdaBoost (0,9693) estão a menos de um desvio-padrão, e com cinco partições não há como afirmar que a ordem se repetiria em outra amostra. A ordem também muda com a métrica: na ROC-AUC de validação o AdaBoost lidera (0,9954), e na ROC-AUC de teste, o Random Forest (0,9950).
+Pelo critério definido antes dos experimentos, o F1-macro médio na validação cruzada, o melhor modelo foi o SVM com kernel RBF, $C = 10$ e atributos padronizados ($0,9741 \pm 0,0100$), que também obteve a maior acurácia de validação (0,9758). A margem, contudo, é estreita: KNN (0,9713) e AdaBoost (0,9693) situam-se a menos de um desvio-padrão, e com cinco partições não se pode assegurar que a ordenação se manteria em outra amostra. A liderança também varia conforme a métrica: na ROC-AUC de validação o AdaBoost lidera (0,9954), e na ROC-AUC de teste, o Random Forest (0,9950).
 
-No teste, SVM, Random Forest e AdaBoost empataram em F1-macro (0,9713) e acurácia (97,37\%, ou 111 de 114). Nenhum dos três cometeu falso positivo, e cada um deixou passar 3 dos 42 tumores malignos, uma revocação de 92,9\% na classe maligna. O empate não quer dizer que os três erram as mesmas amostras: apenas uma maligna é errada pelos três, e ela também é errada por KNN e Árvore. As cinco amostras malignas que algum dos três modelos errou estão na região em que as classes se sobrepõem. Todas têm \texttt{perimeter\_worst} entre 102 e 118, abaixo do primeiro quartil dos malignos (119,3). O intervalo de confiança de Wilson de 95\% para uma acurácia de 111/114 vai de 92,6\% a 99,1\%, largo demais para ordenar os três modelos pelo teste. Escolher o vencedor olhando o teste, aliás, transformaria o teste em validação. Por isso o modelo recomendado é o SVM, escolhido pela validação cruzada e com o menor desvio-padrão entre os três primeiros colocados.
+No teste, SVM, Random Forest e AdaBoost empataram em F1-macro (0,9713) e acurácia (97,37\%, ou 111/114). Nenhum dos três cometeu falso positivo, e cada um deixou passar 3 dos 42 tumores malignos (revocação de 92,9\% na classe maligna). O empate não implica erros idênticos: apenas uma amostra maligna foi errada pelos três (e também por KNN e Árvore). As cinco amostras malignas erradas por ao menos um dos três modelos ficam na região de sobreposição das classes, com \texttt{perimeter\_worst} entre 102 e 118, abaixo do primeiro quartil dos malignos (119,3). O intervalo de confiança de Wilson de 95\% para 111/114 vai de 92,6\% a 99,1\%, largo demais para ranquear os três modelos pelo teste -- e escolhê-lo olhando o teste o converteria em validação. Recomenda-se, portanto, o SVM, líder na validação cruzada e com o menor desvio-padrão entre os três primeiros colocados.
 
 \paragraph{(b) Random Forest e AdaBoost superaram a Árvore de Decisão individual?}
-Sim, em todas as métricas de validação e de teste. O F1-macro de validação subiu de 0,9332 (árvore) para 0,9646 (Random Forest) e 0,9693 (AdaBoost), e a melhora aparece em cada uma das cinco partições, não só na média. O pior resultado do AdaBoost em uma partição (0,9641) é melhor que o melhor resultado da árvore (0,9530). No teste, os falsos negativos caíram de 8 para 3. A maior diferença está na ROC-AUC de validação (0,939 contra 0,988 e 0,995), porque a árvore só produz uma probabilidade por folha e não consegue ordenar os casos que caem na mesma folha.
+Sim, em todas as métricas de validação e de teste. O F1-macro de validação subiu de 0,9332 (árvore) para 0,9646 (Random Forest) e 0,9693 (AdaBoost), com melhora consistente em todas as cinco partições: o pior fold do AdaBoost (0,9641) supera o melhor fold da árvore (0,9530). No teste, os falsos negativos caíram de 8 para 3. O maior salto ocorre na ROC-AUC de validação (0,939 contra 0,988 e 0,995), já que a árvore atribui uma única probabilidade por folha e não ordena casos na mesma folha.
 
-Os dois comitês melhoram a árvore por mecanismos diferentes. A árvore escolhida (entropia, profundidade 4, 12 folhas) é instável: perto dessa configuração, trocar o critério ou mudar a profundidade em uma unidade altera o F1 de validação entre 1,5 e 1,9 ponto percentual. O Random Forest reduz essa variância tirando a média de 100 árvores treinadas em amostras \textit{bootstrap}, em que cada divisão sorteia cerca de 5 dos 30 atributos ($\sqrt{30}$)~\cite{breiman2001random}. O AdaBoost ataca o problema oposto. Um toco de decisão sozinho tem viés alto, e a soma ponderada de 200 tocos, treinados em sequência com mais peso nos exemplos errados pelos anteriores, reduz esse viés~\cite{freund1997decision}.
-
-O ganho custa interpretabilidade. A árvore cabe em 12 regras legíveis, e 66\% da sua importância está em \texttt{perimeter\_worst}, o atributo da raiz. No Random Forest a importância se divide entre atributos de tamanho correlacionados (\texttt{area\_worst} com 0,153, \texttt{radius\_worst} com 0,100 e \texttt{perimeter\_worst} com 0,088), já que cada árvore usa o que estiver disponível no sorteio. Nos três modelos, \texttt{concave\_points\_worst} é o segundo atributo mais importante.
+Os dois comitês atuam por mecanismos complementares. A árvore escolhida (entropia, profundidade 4, 12 folhas) é instável: alterações unitárias de profundidade ou critério deslocam o F1 de validação entre 1,5 e 1,9 ponto percentual. O Random Forest reduz essa variância agregando 100 árvores ajustadas em amostras \textit{bootstrap}, sorteando cerca de $\sqrt{30} \approx 5$ atributos por nó~\cite{breiman2001random}. O AdaBoost ataca o viés: combina 200 tocos de decisão treinados em sequência, reforçando os pesos das amostras classificadas incorretamente~\cite{freund1997decision}. O ganho tem custo em interpretabilidade: enquanto a árvore se resume a 12 regras e concentra 66\% da importância em \texttt{perimeter\_worst}, o Random Forest dilui essa importância entre atributos de tamanho correlacionados (\texttt{area\_worst} com 0,153, \texttt{radius\_worst} com 0,100 e \texttt{perimeter\_worst} com 0,088). Nos três modelos, \texttt{concave\_points\_worst} figura como o segundo atributo mais relevante.
 
 \paragraph{(c) Como o pré-processamento e o escalonamento influenciaram KNN e SVM?}
-A Tabela~\ref{tab:p1_escala} compara as melhores configurações com e sem \texttt{StandardScaler}, escolhidas pela mesma validação cruzada. No KNN, a padronização vale 3,8 pontos de F1 na validação (0,9713 contra 0,9335) e 3,1 no teste (0,9322 contra 0,9013). Sem padronização, \texttt{area\_worst} e \texttt{area\_mean} respondem juntos por 99,1\% da variância total dos 30 atributos, de modo que a distância euclidiana passa a medir quase só a diferença de área entre as amostras. A informação de forma e de contorno, que a análise exploratória mostrou ser a mais associada ao diagnóstico, fica praticamente fora do cálculo.
+A Tabela~\ref{tab:p1_escala} compara as melhores configurações com e sem \texttt{StandardScaler}. No KNN, a padronização eleva o F1 em 3,8 pontos na validação (0,9713 contra 0,9335) e 3,1 no teste (0,9322 contra 0,9013). Sem padronização, \texttt{area\_worst} e \texttt{area\_mean} respondem por 99,1\% da variância total, fazendo com que a distância euclidiana meça quase exclusivamente diferenças de área e ignore os atributos de contorno.
 
-No SVM, o efeito depende do kernel. Com kernel RBF, o F1 de validação cai de 0,9741 para 0,9250 sem padronização ($C = 10$) e chega a 0,8821 com $C = 0,1$. O kernel RBF também é uma função da distância euclidiana, e o valor padrão de $\gamma$ usa a variância global dos dados, dominada pelos atributos de área. Com kernel linear a perda é menor, porque os pesos do hiperplano podem compensar as diferenças de escala, embora a regularização por $C$ passe a penalizar os atributos de forma desigual. Por isso a busca sem padronização escolheu o kernel linear, e a queda na validação parece pequena (0,9692, meio ponto abaixo). No teste, esse SVM linear sem padronização ficou em 0,9230, 4,8 pontos abaixo do SVM padronizado. Os outros passos do pré-processamento não mudaram os resultados: a imputação pela mediana não alterou nenhum valor, já que a base não tem dados ausentes, e os modelos baseados em árvores dispensam a padronização.
+No SVM, o impacto depende do kernel. Com kernel RBF, o F1 de validação cai de 0,9741 para 0,9250 sem padronização ($C = 10$) e para 0,8821 com $C = 0,1$, pois o kernel RBF depende da distância euclidiana e o $\gamma$ padrão utiliza a variância global. Com kernel linear a perda na validação é menor (0,9692), pois os pesos do hiperplano compensam parte da escala, ainda que a regularização $C$ penalize os atributos de modo desigual; no teste, porém, esse SVM linear sem padronização caiu para 0,9230 (4,8 pontos abaixo do SVM padronizado). A imputação pela mediana não modificou nenhum registro, e os modelos de árvore dispensam padronização.
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Efeito da padronização (\texttt{StandardScaler}) em KNN e SVM. As quatro primeiras linhas trazem a melhor configuração de cada variante na validação cruzada; a última mostra o SVM com kernel RBF sem padronização, para comparação.}
+\caption{Efeito da padronização (\texttt{StandardScaler}) em KNN e SVM. As quatro primeiras linhas mostram a melhor configuração de cada variante na validação cruzada; a última exibe o SVM RBF sem padronização para referência.}
 \label{tab:p1_escala}
-\begin{tabular}{llcccc}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc@{}}
 \toprule
+\rowcolor{tblhead}
 \textbf{Modelo} & \textbf{Variante} & \textbf{Configuração} & \textbf{F1-macro (CV)} & \textbf{F1-macro (teste)} & \textbf{ROC-AUC (teste)} \\
 \midrule
 KNN & com padronização & $k = 3$ & $0,9713 \pm 0,0218$ & 0,9322 & 0,9825 \\
@@ -255,265 +346,244 @@ SVM & com padronização & RBF, $C = 10$ & $0,9741 \pm 0,0100$ & 0,9713 & 0,9927
 SVM & sem padronização & linear, $C = 10$ & $0,9692 \pm 0,0066$ & 0,9230 & 0,9907 \\
 SVM & sem padronização & RBF, $C = 10$ & $0,9250 \pm 0,0223$ & -- & -- \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 \paragraph{(d) Quais as limitações dos dados e da metodologia?}
-Quanto aos dados, a base tem 569 amostras de um único centro, publicadas em 1995, e não há um conjunto externo para verificar se os modelos funcionariam com imagens de outro laboratório ou equipamento. Os atributos também não saem diretamente da imagem. Eles dependem da delimitação dos contornos dos núcleos, que no sistema original era iniciada manualmente por um operador~\cite{street1993nuclear}, e mudanças nessa etapa alterariam as medidas. A base não traz informações clínicas como idade ou exames de imagem.
+Quanto aos dados, a base contém 569 amostras de um único centro, coletadas em 1995, sem validação externa em outros laboratórios ou equipamentos. Os atributos dependem da segmentação inicial dos contornos nucleares por um operador~\cite{street1993nuclear}, e faltam variáveis clínicas como idade ou achados de imagem.
 
-Quanto à metodologia, há cinco limitações. (i) O teste tem 114 amostras, de modo que cada erro vale 0,88 ponto de acurácia, e os três modelos empatados não podem ser separados por ele. (ii) A validação cruzada foi feita uma única vez, com 5 partições. Os desvios-padrão vêm de cinco números, e diferenças menores que eles não devem ser interpretadas; repetir a validação com várias sementes daria estimativas mais estáveis. (iii) A mesma validação serviu para escolher os hiperparâmetros e para estimar o desempenho da configuração escolhida, o que tende a superestimar o resultado~\cite{cawley2010overfitting}. Uma validação cruzada aninhada evitaria esse viés, e a queda do KNN de 0,9713 na validação para 0,9322 no teste é compatível com ele. (iv) As grades foram pequenas (de 10 a 32 configurações) e deixaram de fora, por exemplo, o $\gamma$ do SVM e o esquema de pesos do KNN. (v) Todos os modelos usam o limiar de decisão padrão e foram escolhidos pelo F1-macro, que trata falso positivo e falso negativo como igualmente graves. Em triagem, deixar passar um tumor maligno custa mais do que pedir um exame a mais. Ajustar o limiar para aumentar a revocação da classe maligna, aceitando mais falsos positivos, seria um passo necessário antes de qualquer uso prático.
+Quanto à metodologia, há cinco limitações: (i)~o teste possui 114 amostras (cada erro representa 0,88 ponto percentual de acurácia), impossibilitando separar os três modelos empatados; (ii)~a validação cruzada foi executada uma única vez com 5 partições, de modo que desvios-padrão calculados sobre cinco valores não sustentam diferenças menores que eles; (iii)~a mesma validação selecionou hiperparâmetros e estimou desempenho, introduzindo viés otimista evitável por validação aninhada~\cite{cawley2010overfitting} (compatível com a queda do KNN de 0,9713 para 0,9322 no teste); (iv)~as grades foram enxutas (10 a 32 configurações), omitindo parâmetros como $\gamma$ no SVM e pesos no KNN; e (v)~o uso do limiar padrão e do F1-macro trata falsos positivos e falsos negativos com igual gravidade, ao passo que em triagem clínica conviria ajustar o limiar para maximizar a revocação da classe maligna.
 
-\section{Parte 2 — Formulação do Problema 13 e Meta-heurísticas do Zero}
+\section{Parte 2: Formulação do Problema 13 e Meta-heurísticas}
 \label{sec:metaheuristicas}
 
-\subsection{Identificação e Formulação Matemática do Problema 13}
+\subsection{Formulação matemática do Problema 13}
 
-O Problema 13, constante na lista oficial do edital (Apêndice A), prescreve:
-\begin{quote}
-\textit{“13. Seleção de features em um dataset usando uma string binária para indicar atributos.”}
-\end{quote}
+O Problema~13 da lista oficial do edital (Apêndice~A) prescreve: \textit{``13. Seleção de features em um dataset usando uma string binária para indicar atributos''}~\cite{guyon2003introduction}. Formaliza-se a tarefa como a busca por uma máscara binária de decisão $x = (x_1, x_2, \dots, x_D) \in \{0, 1\}^D$, com $D = 30$ atributos da base UCI. O bit $x_i = 1$ indica a seleção do $i$-ésimo atributo para compor o subconjunto ativo $S(x) = \{i \in \{1, \dots, D\} \mid x_i = 1\}$, enquanto $x_i = 0$ determina seu descarte.
 
-Formaliza-se o problema como a busca por uma máscara binária de decisão $x = (x_1, x_2, \dots, x_D) \in \{0, 1\}^D$, onde $D = 30$ denota o número total de atributos preditores da base UCI. O valor $x_i = 1$ indica a retenção do $i$-ésimo atributo para compor o espaço de projeção $S(x) = \{i \in \{1, \dots, D\} \mid x_i = 1\}$, ao passo que $x_i = 0$ determina seu descarte.
-
-\noindent
-\textbf{Restrição de Viabilidade:} A solução é viável se e somente se ao menos um atributo for selecionado:
+\paragraph{Restrição de viabilidade.}
+Uma solução candidata é viável se e somente se selecionar ao menos um atributo:
 \begin{equation}
-    g(x) = \sum_{i=1}^D x_i = \|x\|_1 \ge 1
+    g(x) = \sum_{i=1}^D x_i = \|x\|_1 \ge 1.
 \end{equation}
 
-\noindent
-\textbf{Função Objetivo (Maximização):} Busca-se maximizar a acurácia de generalização balanceada (F1-Macro em validação cruzada no treino) enquanto se penaliza o custo dimensional de manter atributos ativos:
+\paragraph{Função objetivo (maximização).}
+Busca-se maximizar o F1-macro em validação cruzada no treino enquanto se penaliza proporcionalmente o número de atributos selecionados:
 \begin{equation}
-    \max_{x \in \{0, 1\}^D} f(x) = \text{F1}_{\text{macro, CV}}\left( X_{\text{train}}[:, S(x)], y_{\text{train}} \right) - \alpha \cdot \frac{\|x\|_1}{D}
+    \max_{x \in \{0, 1\}^D} f(x) = \mathrm{F1}_{\mathrm{macro, CV}}\!\left( X_{\mathrm{train}}[:, S(x)],\, y_{\mathrm{train}} \right) - \alpha \cdot \frac{\|x\|_1}{D},
     \label{eq:fitness}
 \end{equation}
-onde $\alpha = 0,05$ é o fator de penalização pré-estabelecido pelo edital, ponderando a economia de dimensionalidade ($\|x\|_1 / D \in (0, 1]$). O avaliador utiliza como classificador wrapper um $k$-NN com $k=5$ e \texttt{StandardScaler} sobre as mesmas 5 partições estratificadas do treino. Para garantir eficiência e prevenir chamadas redundantes, o avaliador implementa um mecanismo de \textit{caching} de avaliações indexado pela tupla de índices ativos.
+em que $\alpha = 0,05$ pondera a parcimônia dimensional ($\|x\|_1 / D \in (0, 1]$). O avaliador único (\path{src/optimization/problem.py}) utiliza como classificador \textit{wrapper} um $k$-NN ($k = 5$) com \texttt{StandardScaler} interno sobre as mesmas 5 partições estratificadas do treino da Parte~1, aliado a um cache indexado pela tupla de atributos ativos para evitar recomputações redundantes (mantendo a contabilização estrita do orçamento de avaliações).
 
-\noindent
-\textbf{Tratamento de Restrições e Reparo:} Caso qualquer operador estocástico gere o vetor nulo $x = \vec{0}$ ($\|x\|_1 = 0$), aplica-se a função determinística de reparo:
+\paragraph{Tratamento de restrições e reparo.}
+Caso algum operador estocástico produza o vetor nulo $x = \vec{0}$ ($\|x\|_1 = 0$), aplica-se imediatamente o operador de reparo:
 \begin{equation}
-    \text{repair}(x) = \begin{cases}
-        x, & \text{se } \|x\|_1 \ge 1 \\
-        x \text{ com bit sorteado uniformemente ativado } (x_k \leftarrow 1), & \text{se } \|x\|_1 = 0
+    \operatorname{repair}(x) = \begin{cases}
+        x, & \text{se } \|x\|_1 \ge 1, \\
+        e_k \;\text{com } k \sim \mathcal{U}\{1, \dots, D\}, & \text{se } \|x\|_1 = 0,
     \end{cases}
 \end{equation}
-Esse mecanismo assegura uma taxa de soluções viáveis de rigorosamente $100\%$ durante toda a exploração.
+em que $e_k$ é o $k$-ésimo vetor da base canônica (ativando um único bit sorteado uniformemente). Esse mecanismo garante taxa de viabilidade de 100\% durante toda a busca.
 
-\subsection{Implementação do Algoritmo Genético (AG) do Zero}
+\subsection{Algoritmo Genético (AG)}
 
-O Algoritmo Genético foi concebido sob codificação cromossômica binária direta de dimensão $D = 30$:
+Implementado do zero em \texttt{src/optimization/genetic.py} com codificação binária direta de comprimento $D = 30$~\cite{goldberg1989genetic}:
 \begin{itemize}
-    \item \textbf{Tamanho da População ($N = 25$):} Dimensionado para viabilizar aproximadamente 40 gerações completas dentro do orçamento global de $B = 1.000$ avaliações.
-    \item \textbf{Seleção por Torneio Binário ($k = 2$):} Garante pressão seletiva moderada sem incorrer em perda prematura de diversidade genética.
-    \item \textbf{Operadores de Cruzamento ($p_c = 0,85$):} Implementou-se cruzamento de 2 pontos (preservando blocos contíguos de features correlacionadas) e cruzamento uniforme bit a bit.
-    \item \textbf{Mutação Bit-Flip ($p_m = 1/D \approx 0,0333$):} Cada bit do indivíduo sofre inversão estocástica com probabilidade $1/D$, promovendo em média 1 mutação por cromossomo, seguida de reparo imediato.
-    \item \textbf{Elitismo Estrito ($e = 2$):} Os 2 melhores indivíduos de cada geração são clonados diretamente para a geração subsequente sem reavaliação de fitness, assegurando convergência monótona.
+    \item \textbf{População ($N = 25$):} Dimensionada para proporcionar diversidade inicial adequada e cerca de 42 gerações completas dentro do orçamento fixo de $B = 1.000$ avaliações.
+    \item \textbf{Seleção por torneio binário ($k = 2$):} Impõe pressão seletiva moderada, reduzindo o risco de convergência prematura.
+    \item \textbf{Cruzamento ($p_c = 0,85$):} Cruzamento de dois pontos como padrão (preservando blocos contíguos de atributos correlacionados), com suporte também ao cruzamento uniforme bit a bit.
+    \item \textbf{Mutação \textit{bit-flip} ($p_m = 1/D \approx 0,0333$):} Inverte cada bit independentemente com probabilidade $1/D$ (em média 1 bit por indivíduo), seguida de \texttt{repair($x$)} imediato.
+    \item \textbf{Elitismo estrito ($e = 2$):} Os dois melhores indivíduos de cada geração passam diretamente à geração seguinte sem reavaliação redundante, garantindo convergência monótona.
 \end{itemize}
 
-\subsection{Implementação do PSO Binário (BPSO) via Sigmoide do Zero}
+\subsection{PSO Binário via função sigmoide (BPSO)}
 
-A Inteligência de Enxame foi adaptada para o domínio discreto conforme o modelo canônico de Kennedy e Eberhart~\cite{kennedy1997discrete}:
+Implementado do zero em \texttt{src/optimization/swarm.py} conforme a adaptação discreta de Kennedy e Eberhart~\cite{kennedy1997discrete}:
 \begin{itemize}
-    \item \textbf{Enxame ($N = 20$):} Cada partícula mantém uma posição binária $x_i \in \{0, 1\}^D$ e um vetor de velocidade contínua $v_i \in [-v_{\max}, v_{\max}]^D$, com $v_{\max} = 4,0$.
-    \item \textbf{Atualização de Velocidade:}
+    \item \textbf{Enxame ($N = 20$):} Cada partícula mantém posição binária $x_i \in \{0, 1\}^D$ e velocidade contínua $v_i \in [-v_{\max}, v_{\max}]^D$, com $v_{\max} = 4,0$ (totalizando a inicialização mais 49 iterações síncronas em $B = 1.000$).
+    \item \textbf{Atualização de velocidade:}
     \begin{equation}
-        v_{id}(t+1) = w(t) v_{id}(t) + c_1 r_1 (p_{id} - x_{id}(t)) + c_2 r_2 (g_d - x_{id}(t))
+        v_{id}(t+1) = w(t)\,v_{id}(t) + c_1 r_1 \bigl(p_{id} - x_{id}(t)\bigr) + c_2 r_2 \bigl(g_d - x_{id}(t)\bigr),
     \end{equation}
-    onde $p_i$ é a melhor posição histórica da partícula (\textit{pbest}), $g$ é a melhor posição global de todo o enxame (\textit{gbest}), $c_1 = c_2 = 2,0$, e $r_1, r_2 \sim U(0, 1)$. Adotou-se inércia constante $w = 1,0$ (sem decaimento), pois no BPSO velocidades amortecidas aproximam $S(v)$ de $0,5$, induzindo aleatoriedade indesejada no fim da busca.
-    \item \textbf{Regra de Transferência Sigmoide:} A velocidade real determina a probabilidade de ativação de cada atributo através da função logística:
+    com $c_1 = c_2 = 2,0$, $r_1, r_2 \sim \mathcal{U}(0, 1)$, memória individual $p_i$ (\textit{pbest}) e global $g$ (\textit{gbest}). Adotou-se inércia constante $w = 1,0$: diferentemente do PSO contínuo, no BPSO o amortecimento ($w < 1$) reduz $|v_{id}|$ a zero nas dimensões em consenso, levando $S(v_{id}) \to 0,5$ e reinserindo aleatoriedade ao fim da busca.
+    \item \textbf{Transferência sigmoide:} A probabilidade de ativar o bit $d$ é dada por
     \begin{equation}
-        S(v_{id}) = \frac{1}{1 + e^{-v_{id}}}, \quad x_{id}(t+1) = \begin{cases}
-            1, & \text{se } u_{id} < S(v_{id}) \\
-            0, & \text{caso contrário}
+        S(v_{id}) = \frac{1}{1 + e^{-v_{id}}}, \qquad x_{id}(t+1) = \begin{cases}
+            1, & \text{se } u_{id} < S(v_{id}), \\
+            0, & \text{caso contrário,}
         \end{cases}
     \end{equation}
-    onde $u_{id} \sim U(0, 1)$. O truncamento (\textit{clamping}) em $[-4, 4]$ mantém $S(v) \in [0,018, 0,982]$, prevenindo saturação estática dos bits.
+    com $u_{id} \sim \mathcal{U}(0, 1)$. O truncamento (\textit{clamping}) em $[-4, 4]$ limita $S(v) \in [0,018;\, 0,982]$, preservando uma taxa residual de exploração e evitando travamento prematuro de bits.
 \end{itemize}
 
-\subsection{Implementação do CLONALG do Zero}
+\subsection{Sistema Imunológico Artificial (CLONALG)}
 
-O Sistema Imunológico Artificial fundamenta-se no princípio da seleção clonal de de Castro e Von Zuben~\cite{decastro2002clonalg}:
+Implementado do zero em \texttt{src/optimization/immune.py} segundo o princípio da seleção clonal de de~Castro e Von~Zuben~\cite{decastro2002clonalg}:
 \begin{itemize}
-    \item \textbf{Repertório Inicial ($N = 20$):} Conjunto de 20 anticorpos binários viáveis.
-    \item \textbf{Seleção e Proliferação Clonal ($n_1 = 10, \beta = 0,5$):} Os $n_1$ anticorpos de maior afinidade ($f(x)$) proliferam em clones proporcionais à sua classificação:
+    \item \textbf{Repertório ($N = 20$):} Conjunto de 20 anticorpos binários viáveis, com afinidade dada diretamente por $f(x)$.
+    \item \textbf{Seleção e proliferação clonal ($n_1 = 10$, $\beta = 0,5$):} Os $n_1$ anticorpos mais afins geram um número de clones inversamente proporcional ao seu posto $i \in \{1, \dots, n_1\}$:
     \begin{equation}
-        C_i = \text{round}\left( \frac{\beta \cdot N}{i} \right), \quad i \in \{1, \dots, n_1\}
+        C_i = \operatorname{round}\!\left( \frac{\beta \cdot N}{i} \right),
     \end{equation}
-    gerando exatamente 30 clones por ciclo de maturação.
-    \item \textbf{Hipermutação Somática Inversamente Proporcional:} Anticorpos com maior afinidade sofrem taxas reduzidas de mutação, refinando a vizinhança local, enquanto anticorpos de menor afinidade são fortemente perturbados:
+    totalizando 30 clones por geração.
+    \item \textbf{Hipermutação somática inversa:} A taxa de mutação cresce linearmente com o posto $i$, refinando localmente os melhores anticorpos e perturbando intensamente os de menor afinidade:
     \begin{equation}
-        p_{m, i} = p_{\min} + (p_{\max} - p_{\min}) \cdot \frac{i - 1}{n_1 - 1}
+        p_{m, i} = p_{\min} + (p_{\max} - p_{\min}) \cdot \frac{i - 1}{n_1 - 1},
     \end{equation}
-    com $p_{\min} = 1/D \approx 0,0333$ e $p_{\max} = 0,20$.
-    \item \textbf{Edição de Receptores ($d = 4$):} Os 4 piores anticorpos do repertório são substituídos por receptores aleatórios inéditos viáveis, introduzindo diversidade antigênica.
+    com $p_{\min} = 1/D \approx 0,0333$ e $p_{\max} = 0,20$. Cada anticorpo selecionado é substituído pelo seu melhor clone caso haja melhora estrita.
+    \item \textbf{Edição de receptores ($d = 4$):} Os 4 anticorpos de menor afinidade são substituídos a cada ciclo por novos receptores aleatórios viáveis, mantendo a diversidade do repertório (34 avaliações por geração, $\approx 29$ gerações em $B = 1.000$).
 \end{itemize}
 
-
-\section{Parte 3 — Protocolo Experimental Comparativo e Discussão}
+\section{Parte 3: Protocolo Experimental Comparativo e Resultados}
 \label{sec:experimentos}
 
-\subsection{Ambiente Computacional e Parametrização Experimental}
+\subsection{Ambiente computacional e protocolo experimental}
 
-O protocolo experimental foi executado em ambiente Linux (kernel 6.8.0-52-generic, arquitetura x86\_64) equipado com processador de 12 núcleos lógicos e 32 GB de memória RAM. Todos os experimentos foram conduzidos em Python 3.12 utilizando scikit-learn 1.6 e NumPy 2.2.
-
-Para conferir rigor estatístico e reprodutibilidade integral (Seção 5 do edital):
+Os experimentos foram executados em ambiente Linux (kernel 6.8.0, arquitetura \texttt{x86\_64}) com processador de 12 núcleos lógicos e 32~GB de RAM, em Python~3.12 com scikit-learn~1.6 e NumPy~2.2 (\path{src/optimization/experiment.py}). Para garantir rigor comparativo e reprodutibilidade:
 \begin{itemize}
-    \item Executou-se \textbf{10 rodadas independentes} para cada algoritmo sob o conjunto fixo e registrado de sementes pseudo-aleatórias:
-    $$\text{seeds} = [42, 101, 202, 303, 404, 505, 606, 707, 808, 909]$$
-    \item Fixou-se um \textbf{orçamento estrito comum de $B = 1.000$ avaliações} da função objetivo por execução, contabilizando exaustivamente indivíduos iniciais, filhos, partículas, clones mutados e novos receptores.
-    \item Incluiu-se duas referências de controle (\textit{baselines}): (i) Modelo determinístico contendo todas as 30 features ($x = \vec{1}$); e (ii) Busca Aleatória Viável executada sob o mesmo orçamento de $B = 1.000$ avaliações nas 10 sementes.
+    \item Conduziram-se \textbf{10 execuções independentes} por algoritmo sob as sementes registradas \texttt{[42, 101, 202, 303, 404, 505, 606, 707, 808, 909]}.
+    \item Impôs-se um \textbf{orçamento comum estrito de $B = 1.000$ avaliações} da função objetivo por execução, contabilizando inicialização, descendentes, partículas, clones mutados e novos receptores.
+    \item Incluíram-se duas referências (\textit{baselines}): (i)~modelo determinístico com todos os 30 atributos ($x = \vec{1}$); e (ii)~Busca Aleatória Viável sob o mesmo orçamento de $B = 1.000$ avaliações nas 10 sementes.
+    \item O conjunto de teste retido (114 amostras) permaneceu isolado durante toda a busca e foi avaliado apenas ao final sobre os melhores subconjuntos encontrados.
 \end{itemize}
 
-\subsection{Tabelas Comparativas Consolidadas}
+\subsection{Resultados comparativos e generalização}
 
-A Tabela~\ref{tab:p2_resumo} consolida as métricas descritivas das 10 execuções independentes para cada técnica investigada.
+A Tabela~\ref{tab:p2_resumo} consolida as métricas das 10 execuções independentes. Os três métodos bioinspirados elevaram expressivamente tanto o fitness $f(x)$ quanto o F1-CV bruto em relação ao \textit{baseline} completo ($0,9618$) e à busca aleatória ($0,9734$), reduzindo a dimensionalidade média em cerca de 70\%. A Tabela~\ref{tab:p2_teste} detalha o desempenho no conjunto de teste final da melhor solução absoluta obtida por cada método.
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Resumo estatístico comparativo das 10 execuções independentes ($B = 1.000$ avaliações).}
+\caption{Resumo comparativo das 10 execuções independentes ($B = 1.000$ avaliações; taxa de viabilidade de 100\% em todos os métodos; 1 avaliação no \textit{baseline} completo). Em negrito, os melhores valores entre as meta-heurísticas.}
 \label{tab:p2_resumo}
-\begin{tabularx}{\textwidth}{lcccccc}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
 \toprule
-\textbf{Método} & \textbf{Melhor $f(x)$} & \textbf{Média $\pm$ DP} & \textbf{Mediana} & \textbf{IQR} & \textbf{Features Médias} & \textbf{Tempo (s)} \\
+\rowcolor{tblhead}
+\textbf{Método} & \textbf{Melhor $f(x)$} & \textbf{$f(x)$ Médio $\pm$ DP} & \textbf{Mediana} & \textbf{IQR} & \textbf{F1-CV Médio} & \textbf{Features} & \textbf{Tempo (s)} \\
 \midrule
-Algoritmo Genético (AG)  & $0,9711$ & $0,9640 \pm 0,0040$ & $0,9632$ & $0,0045$ & $9,4 \pm 3,4$ ($31,3\%$) & $101,4 \pm 57,7$ \\
-PSO Binário (BPSO)       & $\mathbf{0,9749}$ & $\mathbf{0,9662 \pm 0,0048}$ & $\mathbf{0,9669}$ & $0,0064$ & $\mathbf{8,6 \pm 1,3}$ ($\mathbf{28,7\%}$) & $\mathbf{77,5 \pm 14,6}$ \\
-CLONALG                  & $0,9734$ & $0,9643 \pm 0,0049$ & $0,9641$ & $\mathbf{0,0043}$ & $\mathbf{8,6 \pm 1,8}$ ($\mathbf{28,7\%}$) & $154,1 \pm 28,1$ \\
-Busca Aleatória          & $0,9582$ & $0,9544 \pm 0,0038$ & $0,9557$ & $0,0041$ & $11,4 \pm 1,8$ ($38,0\%$) & $349,5 \pm 15,5$ \\
-Todas as Features (Base) & $0,9118$ & $0,9118 \pm 0,0000$ & $0,9118$ & $0,0000$ & $30,0 \pm 0,0$ ($100\%$) & $0,0 \pm 0,0$ \\
+AG & 0,9711 & $0,9640 \pm 0,0040$ & 0,9632 & 0,0045 & $0,9796 \pm 0,0038$ & $9,4 \pm 3,4$ & $101,4 \pm 57,7$ \\
+BPSO & \textbf{0,9749} & $\mathbf{0,9662 \pm 0,0048}$ & \textbf{0,9669} & 0,0064 & $\mathbf{0,9806 \pm 0,0044}$ & $\mathbf{8,6 \pm 1,3}$ & $\mathbf{77,5 \pm 14,6}$ \\
+CLONALG & 0,9734 & $0,9643 \pm 0,0049$ & 0,9641 & \textbf{0,0043} & $0,9786 \pm 0,0042$ & $\mathbf{8,6 \pm 1,8}$ & $154,1 \pm 28,1$ \\
+Busca Aleatória & 0,9582 & $0,9544 \pm 0,0038$ & 0,9557 & 0,0041 & $0,9734 \pm 0,0028$ & $11,4 \pm 1,8$ & $349,5 \pm 15,5$ \\
+Todas (Baseline) & 0,9118 & $0,9118 \pm 0,0000$ & 0,9118 & 0,0000 & $0,9618 \pm 0,0000$ & $30,0 \pm 0,0$ & $0,0 \pm 0,0$ \\
 \bottomrule
-\end{tabularx}
+\end{tabular*}
 \end{table}
 
-A Tabela~\ref{tab:p2_teste} documenta a generalização no conjunto de teste final retido para a melhor máscara obtida por cada estratégia.
-
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Avaliação do melhor subconjunto no conjunto de teste final (generalização pós-otimização).}
+\caption{Avaliação pós-otimização do melhor subconjunto absoluto de cada método no conjunto de teste final (114 amostras). Na média das 10 sementes, o F1-macro no teste foi de $0,9529 \pm 0,0191$ (BPSO), $0,9472 \pm 0,0210$ (AG) e $0,9421 \pm 0,0226$ (CLONALG).}
 \label{tab:p2_teste}
-\begin{tabularx}{\textwidth}{lccccccc}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
 \toprule
+\rowcolor{tblhead}
 \textbf{Método} & \textbf{Seed} & \textbf{$f(x)$ CV} & \textbf{F1-CV} & \textbf{Features} & \textbf{Redução} & \textbf{F1 Teste} & \textbf{ROC-AUC} \\
 \midrule
-Algoritmo Genético (AG)  & 303 & $0,9711$ & $0,9811$ & 6  & $80,0\%$ & $0,9330$ & $0,9640$ \\
-PSO Binário (BPSO)       & 505 & $\mathbf{0,9749}$ & $\mathbf{0,9882}$ & 8  & $73,3\%$ & $0,9330$ & $0,9608$ \\
-CLONALG                  & 505 & $0,9734$ & $0,9834$ & 6  & $\mathbf{80,0\%}$ & $0,9238$ & $0,9545$ \\
-Busca Aleatória          & 202 & $0,9582$ & $0,9765$ & 11 & $63,3\%$ & $0,9531$ & $0,9729$ \\
-Todas as Features (Base) & 42  & $0,9118$ & $0,9618$ & 30 & $0,0\%$  & $0,9521$ & $0,9823$ \\
+Algoritmo Genético (AG)  & 303 & 0,9711 & 0,9811 & 6  & \textbf{80,0\%} & 0,9330 & 0,9640 \\
+PSO Binário (BPSO)       & 505 & \textbf{0,9749} & \textbf{0,9882} & 8  & 73,3\% & 0,9330 & 0,9608 \\
+CLONALG                  & 505 & 0,9734 & 0,9834 & 6  & \textbf{80,0\%} & 0,9238 & 0,9545 \\
+Busca Aleatória          & 202 & 0,9582 & 0,9765 & 11 & 63,3\% & 0,9531 & 0,9729 \\
+Todas as Features (Base) & 42  & 0,9118 & 0,9618 & 30 & 0,0\%  & 0,9521 & 0,9823 \\
 \bottomrule
-\end{tabularx}
+\end{tabular*}
 \end{table}
 
-\subsection{Análise das Curvas de Convergência e Comportamento Dinâmico}
+\subsection{Curvas de convergência e distribuições}
 
-As Figuras~\ref{fig:convergencia} e~\ref{fig:tradeoff} ilustram a dinâmica evolutiva dos algoritmos ao longo das 1.000 avaliações da função objetivo.
+A Figura~\ref{fig:convergencia} mostra a evolução média $\pm$ desvio-padrão da função objetivo $f(x)$ e do F1-macro de validação ao longo das 1.000 avaliações. BPSO e CLONALG aceleram rapidamente nas primeiras 200 avaliações, beneficiando-se respectivamente da atração social para o \textit{gbest} e da busca local via hipermutação somática. O AG exibe ascensão mais gradual e regular, sustentada pelo torneio binário e pelo elitismo geracional. A Busca Aleatória estagna cedo em torno de $f(x) \approx 0,954$, confirmando a incapacidade de explorar eficientemente um espaço de $2^{30}$ estados sem mecanismos de intensificação.
 
 \begin{figure}[htbp]
     \centering
-    \begin{subfigure}[b]{0.48\textwidth}
+    \begin{subfigure}[b]{0.49\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/p2_convergencia_comparativa.png}
-        \caption{Curvas de convergência da função objetivo $f(x)$.}
+        \caption{Função objetivo $f(x)$.}
         \label{fig:conv_fit}
     \end{subfigure}
     \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
+    \begin{subfigure}[b]{0.49\textwidth}
         \centering
         \includegraphics[width=\textwidth]{figures/p2_convergencia_f1.png}
-        \caption{Evolução do F1-Macro CV bruto.}
+        \caption{F1-macro bruto em validação cruzada.}
         \label{fig:conv_f1}
     \end{subfigure}
-    \caption{Dinâmica de convergência média $\pm$ desvio-padrão nas 10 execuções independentes ($B = 1.000$).}
+    \caption{Curvas de convergência (média $\pm$ desvio-padrão das 10 execuções independentes sob orçamento $B = 1.000$).}
     \label{fig:convergencia}
 \end{figure}
 
-Observa-se que o BPSO e o CLONALG exibem aceleração pronunciada nas primeiras 200 avaliações, explorando amplamente o espaço amostral antes de convergir para bacias de atração de alta qualidade. O Algoritmo Genético, por sua vez, apresenta um perfil de subida mais linear e consistente, beneficiando-se da preservação de blocos construtivos proporcionada pelo cruzamento de 2 pontos e pelo elitismo geracional.
+As Figuras~\ref{fig:boxplots} e~\ref{fig:tradeoff} ilustram a dispersão entre sementes e a relação de compromisso entre qualidade preditiva e número de atributos. O BPSO alia a maior mediana de fitness ($0,9669$) à menor variabilidade na quantidade de atributos selecionados ($8,6 \pm 1,3$), enquanto o AG apresenta maior espalhamento de cardinalidade ($9,4 \pm 3,4$, incluindo uma semente com 16 atributos).
 
 \begin{figure}[htbp]
     \centering
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{figures/p2_boxplots_fitness_features.png}
-        \caption{Boxplots de dispersão das 10 sementes.}
-        \label{fig:boxplots}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}[b]{0.48\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{figures/p2_tradeoff_f1_features.png}
-        \caption{Espaço de trade-off: F1 vs. Dimensionalidade.}
-        \label{fig:tradeoff}
-    \end{subfigure}
-    \caption{Distribuições estatísticas e relação de compromisso dimensionalidade vs. generalização.}
+    \includegraphics[width=0.84\textwidth]{figures/p2_boxplots_fitness_features.png}
+    \caption{Distribuição do fitness final $f(x)$ (esquerda) e do número de atributos selecionados (direita) nas 10 execuções.}
+    \label{fig:boxplots}
 \end{figure}
 
-\subsection{Análise dos Atributos Selecionados e Relevância Morfológica}
+\begin{figure}[t!]
+    \centering
+    \includegraphics[width=0.54\textwidth]{figures/p2_tradeoff_f1_features.png}
+    \caption{Relação de compromisso (\textit{trade-off}) entre F1-macro em validação cruzada e dimensionalidade $\|x\|_1$.}
+    \label{fig:tradeoff}
+\end{figure}
 
-A Figura~\ref{fig:features_freq} exibe a frequência percentual com que cada um dos 30 atributos morfológicos foi retido nas melhores soluções das 10 execuções de AG, BPSO e CLONALG.
+\subsection{Frequência dos atributos selecionados}
+
+A Figura~\ref{fig:features_freq} apresenta a frequência percentual de seleção de cada um dos 30 atributos nas 10 execuções de AG, BPSO e CLONALG. Os três algoritmos convergiram de forma consistente para medidas extremas (\texttt{\_worst}) e descritores de contorno nuclear:
+\begin{itemize}
+    \item \texttt{texture\_worst} (selecionado em 83,3\% das 30 execuções -- 9/10 no AG e BPSO, 7/10 no CLONALG) e \texttt{radius\_worst} (76,7\% -- 9/10 no BPSO, 8/10 no CLONALG e 6/10 no AG) foram os atributos mais recorrentes.
+    \item \texttt{perimeter\_worst} e \texttt{concavity\_mean} apareceram em 53,3\% das soluções (com 9/10 de \texttt{perimeter\_worst} no BPSO), seguidos por \texttt{concavity\_worst} (46,7\%, chegando a 7/10 no AG).
+    \item Em contrapartida, contrapartes redundantes como \texttt{radius\_mean} e \texttt{area\_mean} foram descartadas na maior parte das rodadas, confirmando que as meta-heurísticas eliminaram a multicolinearidade preservando os preditores mais discriminantes.
+\end{itemize}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.7\textwidth]{figures/p2_frequencia_atributos.png}
-    \caption{Frequência de seleção dos 30 atributos da base UCI nas 10 execuções independentes.}
+    \includegraphics[width=0.86\textwidth]{figures/p2_frequencia_atributos.png}
+    \caption{Frequência percentual de seleção de cada um dos 30 atributos nas 10 execuções independentes de AG, BPSO e CLONALG.}
     \label{fig:features_freq}
 \end{figure}
 
-A análise evidencia que as variáveis relacionadas a medições extremas (\textit{worst}) e irregularidades de contorno nuclear foram selecionadas com consistência extraordinária por todos os algoritmos bioinspirados. Destacam-se:
-\begin{itemize}
-    \item \texttt{concave\_points\_worst} e \texttt{concavity\_worst}: selecionados em mais de $80\%$ das execuções, corroborando os achados da literatura oncológica de que a profundidade e frequência de reentrâncias na membrana nuclear constituem os principais marcadores de anaplasia e malignidade celular.
-    \item \texttt{radius\_worst} e \texttt{perimeter\_worst}: preferidos sistematicamente em detrimento de suas contrapartes médias (\texttt{radius\_mean}, \texttt{perimeter\_mean}), comprovando que a meta-heurística foi capaz de eliminar a multicolinearidade redundante enquanto preservou o preditor com maior poder discriminante.
-\end{itemize}
+\subsection{Análise estatística inferencial}
 
-\subsection{Análise Estatística Inferencial de Hipóteses}
-
-Para determinar se as diferenças observadas entre os métodos decorrem de superioridade algorítmica genuína ou mera flutuação estocástica, conduziu-se testes estatísticos não paramétricos rigorosos:
+Para avaliar se as diferenças observadas entre métodos são estatisticamente significativas ($\alpha_{\text{sig}} = 0,05$), aplicaram-se testes não paramétricos sobre os resultados das 10 sementes (tabela completa em \path{results/tables/p2_testes_estatisticos.csv}):
 \begin{enumerate}
-    \item \textbf{Teste de Kruskal-Wallis (Omnibus):} Aplicado sobre o fitness final das três meta-heurísticas (AG, BPSO e CLONALG), resultando em estatística $H = 1,0632$ e $p = 0,5876$. O valor de $p > 0,05$ indica que, sob o orçamento comum de 1.000 avaliações, não há diferença estatisticamente significativa entre as três meta-heurísticas bioinspiradas, atestando que todas atingem patamares de excelência semelhantes.
-    \item \textbf{Teste Pareado de Postos Sinalizados de Wilcoxon ($W$):}
-    \begin{itemize}
-        \item \textbf{AG vs. Busca Aleatória:} $W = 0,0$, $p = 0,00195$ ($p < 0,01$) para fitness; $W = 1,0$, $p = 0,00391$ para F1-CV. O AG é estatisticamente superior à busca aleatória em ambas as métricas.
-        \item \textbf{BPSO vs. Busca Aleatória:} $W = 0,0$, $p = 0,00195$ para fitness; $W = 1,5$, $p = 0,00586$ para número de features. O BPSO obteve fitness superior e selecionou significativamente menos atributos que a busca aleatória.
-        \item \textbf{CLONALG vs. Busca Aleatória:} $W = 0,0$, $p = 0,00195$ para fitness; $W = 0,0$, $p = 0,00781$ para cardinalidade. O CLONALG superou conclusivamente a busca aleatória.
-    \end{itemize}
+    \item \textbf{Kruskal-Wallis (AG vs.\ BPSO vs.\ CLONALG):} Estatística $H = 1,0632$ e $p = 0,5877$ para $f(x)$. Como $p \ge 0,05$, não há diferença estatisticamente significativa entre as três meta-heurísticas sob o orçamento $B = 1.000$.
+    \item \textbf{Wilcoxon pareado contra a Busca Aleatória:} Os três métodos superaram a busca aleatória com forte significância estatística em fitness ($W = 0,0$, $p = 0,0020$ para todos) e em F1-CV bruto ($p = 0,0039$ no AG; $p = 0,0020$ no BPSO e no CLONALG). Além disso, BPSO ($W = 1,5$, $p = 0,0059$) e CLONALG ($W = 0,0$, $p = 0,0078$) selecionaram significativamente menos atributos que a busca aleatória.
 \end{enumerate}
 
-
-\section{Discussão Crítica e Conclusões}
+\section{Conclusão e Trabalhos Futuros}
 \label{sec:conclusao}
 
-A investigação comparativa revelou percepções teóricas e práticas fundamentais sobre o Problema 13:
+Os resultados consolidam quatro conclusões principais integrando as duas partes do estudo:
 \begin{enumerate}
-    \item \textbf{Eficácia da Redução Dimensional:} Os algoritmos bioinspirados conseguiram reduzir a dimensionalidade dos dados de 30 para uma média de 8 a 9 atributos (uma economia dimensional de aproximadamente $70\%$ a $80\%$). Mais importante, o F1-Macro obtido no treino subiu de $0,9618$ (com 30 features) para mais de $0,980$ (com 8 features), confirmando que a eliminação de atributos ruidosos e multicolineares aprimorou o classificador base.
-    \item \textbf{Generalização no Teste e Regularização:} No conjunto de teste final, os modelos com 6 a 8 atributos selecionados mantiveram F1-Macro entre $0,9238$ e $0,9330$. A ligeira divergência em relação ao F1 com todas as 30 features ($0,9521$) evidencia que o classificador wrapper com número reduzido de variáveis possui fronteiras de decisão mais nítidas e menos propensas ao sobreajuste nas amostras específicas do treino.
-    \item \textbf{Eficiência Computacional Relativa:} O BPSO destacou-se como o método mais veloz entre os três ($77,5$ segundos em média), decorrente da simplicidade matricial da atualização síncrona de velocidades e posições via regra logística. O CLONALG, embora extremamente robusto e atingindo soluções de altíssima qualidade (6 atributos e F1-CV de $0,9834$), demandou maior tempo computacional ($154,1$ segundos) devido à geração, clonagem e ordenação dinâmica de anticorpos por afinidade.
-    \item \textbf{Limitações e Trabalhos Futuros:} A formulação com penalidade escalar fixa $\alpha = 0,05$ agrega o objetivo em uma única função mono-objetivo ponderada. Em investigações futuras, recomenda-se explorar meta-heurísticas multi-objetivo estritas baseadas em dominância de Pareto, tais como o NSGA-II e o MOPSO, gerando uma fronteira contínua de Pareto que permita aos especialistas médicos escolher o compromisso ideal entre dimensionalidade e acurácia.
+    \item \textbf{Classificação supervisionada e pré-processamento:} Na Parte~1, a padronização dentro do \textit{pipeline} foi decisiva para KNN e SVM RBF, e os métodos de comitê superaram a Árvore de Decisão em todas as métricas. SVM, Random Forest e AdaBoost empataram no teste (F1-macro de 0,9713), com o SVM recomendado pela liderança e menor variância na validação cruzada.
+    \item \textbf{Eficácia das meta-heurísticas no Problema~13:} Na Parte~2, AG, BPSO e CLONALG reduziram a base de 30 para cerca de 8 a 9 atributos (economia de até 80\% nos melhores subconjuntos) enquanto elevaram o F1-CV do \textit{wrapper} $k$-NN de 0,9618 para acima de 0,979, superando a busca aleatória com $p < 0,01$.
+    \item \textbf{Generalização e custo computacional:} Na média das 10 sementes, o BPSO manteve F1-macro de $0,9529$ no teste (equivalente aos $0,9521$ com todas as 30 features), embora o melhor indivíduo individual em CV (6--8 atributos) tenha sofrido leve queda no teste ($0,9238$--$0,9330$), fenômeno típico de sobreajuste de seleção em subconjuntos muito agressivos~\cite{cawley2010overfitting}. Em esforço computacional, o BPSO destacou-se como o mais rápido ($77,5\text{ s}$ em média) graças à taxa elevada de reuso de cache nas iterações finais de convergência, frente a $101,4\text{ s}$ do AG, $154,1\text{ s}$ do CLONALG e $349,5\text{ s}$ da Busca Aleatória (que raramente revisita máscaras).
+    \item \textbf{Limitações e trabalhos futuros:} A penalização escalar fixa ($\alpha = 0,05$) condensa acurácia e parcimônia em um único objetivo. Como extensão natural, recomenda-se a formulação multi-objetivo explícita (por exemplo, NSGA-II ou MOPSO) para gerar uma fronteira de Pareto contínua, bem como o uso de validação cruzada repetida ou aninhada no avaliador para mitigar o sobreajuste da busca de atributos.
 \end{enumerate}
 
-
-\section{Instruções de Reprodutibilidade}
+\section{Reprodutibilidade}
 \label{sec:reproducibilidade}
 
-Para assegurar a reprodutibilidade integral de todos os experimentos, figuras e tabelas apresentados neste relatório, disponibiliza-se os seguintes comandos via \texttt{Makefile}:
-\begin{lstlisting}[language=bash, basicstyle=\footnotesize\ttfamily, columns=fullflexible, frame=single]
-# 1. Instalar dependencias em ambiente virtual Python 3.12
+Todos os experimentos, testes, tabelas, figuras e este relatório em PDF podem ser reproduzidos integralmente a partir da raiz do repositório (\url{https://github.com/joaovitor3105/trabalho-ia-2026}, tag \texttt{v1.0-submissao}) por meio dos alvos do \texttt{Makefile}:
+
+\begin{lstlisting}
+# 1. Instalar dependências em ambiente virtual Python 3.12
 make install
 
-# 2. Executar suite automatizada de testes unitarios (99 testes)
+# 2. Executar suíte automatizada de testes unitários (99 testes)
 make test
 
-# 3. Executar pipeline de Aprendizado Supervisionado (Parte 1)
+# 3. Executar Parte 1 (Aprendizado Supervisionado e Ensembles)
 make part1
 
-# 4. Executar protocolo experimental de Computacao Natural (Parte 2/3)
+# 4. Executar Parte 2/3 (Protocolo Comparativo: AG, BPSO, CLONALG e baselines)
 make part2
 
-# 5. Compilar este relatorio (pdflatex + bibtex)
+# 5. Compilar este relatório técnico (pdflatex + bibtex)
 make report
 \end{lstlisting}
-
-O código-fonte integral, histórico de commits e dados intermediários encontram-se hospedados publicamente no repositório GitHub: \url{https://github.com/joaovitor3105/trabalho-ia-2026}.
 
 \bibliographystyle{plain}
 \bibliography{references}
