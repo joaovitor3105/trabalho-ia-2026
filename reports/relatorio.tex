@@ -5,7 +5,7 @@
 \usepackage{lmodern}
 \usepackage[brazilian]{babel}
 \usepackage{geometry}
-\geometry{top=1.9cm, bottom=1.9cm, left=1.9cm, right=1.9cm, headheight=19pt, headsep=7pt, footskip=20pt}
+\geometry{top=1.7cm, bottom=1.7cm, left=1.85cm, right=1.85cm, headheight=19pt, headsep=6pt, footskip=18pt}
 
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{icomma}
@@ -47,33 +47,37 @@
 \titleformat{\section}
     {\large\bfseries\color{accent}}
     {\thesection}{0.6em}{}[\vspace{2pt}{\color{rulecolor}\titlerule[0.6pt]}]
-\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{5pt plus 1pt}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 2pt}{4pt plus 1pt}
 
 \titleformat{\subsection}
     {\normalsize\bfseries\color{accent!90!black}}
     {\thesubsection}{0.5em}{}
-\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt minus 1pt}{2.5pt plus 1pt}
 
-\titlespacing*{\paragraph}{0pt}{5pt plus 1pt minus 1pt}{0.5em}
+\titlespacing*{\paragraph}{0pt}{4.5pt plus 1pt minus 1pt}{0.5em}
 
 % Espaçamento de parágrafos e proteção contra viúvas/órfãs
 \setlength{\parindent}{1.2em}
-\setlength{\parskip}{2pt plus 1pt minus 0.5pt}
+\setlength{\parskip}{1.5pt plus 1pt minus 0.5pt}
 \clubpenalty=10000
 \widowpenalty=10000
 \displaywidowpenalty=10000
 
 % Listas mais compactas e uniformes
-\setlist[itemize]{leftmargin=1.4em, itemsep=2pt, topsep=3pt, parsep=0pt}
-\setlist[enumerate]{leftmargin=1.6em, itemsep=2pt, topsep=3pt, parsep=0pt}
+\setlist[itemize]{leftmargin=1.4em, itemsep=1.5pt, topsep=2.5pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=1.5pt, topsep=2.5pt, parsep=0pt}
 
 % Legendas, tabelas e flutuantes
-\captionsetup{font=small, labelfont={bf,color=accent}, skip=4pt}
-\captionsetup[sub]{font=footnotesize, labelfont=bf, skip=3pt}
-\renewcommand{\arraystretch}{1.18}
-\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
-\setlength{\floatsep}{7pt plus 2pt minus 2pt}
-\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\captionsetup{font=small, labelfont={bf,color=accent}, skip=3.5pt}
+\captionsetup[sub]{font=footnotesize, labelfont=bf, skip=2.5pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.80}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.78}
 
 % Cabeçalho e rodapé
 \pagestyle{fancy}
@@ -103,8 +107,8 @@
     xleftmargin=8pt,
     columns=fullflexible,
     keepspaces=true,
-    aboveskip=5pt,
-    belowskip=5pt,
+    aboveskip=3pt,
+    belowskip=3pt,
     literate=
         {á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1
         {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1
@@ -119,7 +123,7 @@
 \renewcommand{\thebibliography}[1]{%
     \oldthebibliography{#1}%
     \footnotesize
-    \setlength{\itemsep}{2pt}%
+    \setlength{\itemsep}{0pt}%
     \setlength{\parskip}{0pt}%
 }
 
@@ -136,7 +140,7 @@
         \textbf{João Vitor Lobato Romualdo} & \textbf{Ahmed Amer Hachem} \\
         {\footnotesize\texttt{joaovitorlobatoromualdo16@gmail.com}} & {\footnotesize\texttt{ahmedahachem@gmail.com}}
     \end{tabular}\\[5pt]
-    {\footnotesize\color{muted} Professor: Tiago Alves de Oliveira \quad$\cdot$\quad Problema 13 (Apêndice A) \quad$\cdot$\quad 22 de novembro de 2026}\par
+    {\footnotesize\color{muted} Professor: Tiago Alves de Oliveira \quad$\cdot$\quad Problema 13 (Apêndice A) \quad$\cdot$\quad 05 de dezembro de 2026}\par
 }
 \vspace{3pt}
 \noindent{\color{rulecolor}\rule{\textwidth}{0.6pt}}
@@ -198,14 +202,14 @@ Três características da base pesaram na escolha. A primeira é a escala: a mé
     \centering
     \begin{subfigure}[b]{0.52\textwidth}
         \centering
-        \includegraphics[height=6.2cm,keepaspectratio]{figures/eda_scale_discrepancy.png}
+        \includegraphics[height=5.6cm,keepaspectratio]{figures/eda_scale_discrepancy.png}
         \caption{Mínimo, máximo e média de cada atributo (escala log).}
         \label{fig:eda_escala}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.46\textwidth}
         \centering
-        \includegraphics[height=6.2cm,keepaspectratio]{figures/eda_correlation_heatmap.png}
+        \includegraphics[height=5.6cm,keepaspectratio]{figures/eda_correlation_heatmap.png}
         \caption{Correlação de Pearson entre os 30 atributos.}
         \label{fig:eda_corr}
     \end{subfigure}
@@ -217,7 +221,7 @@ A Figura~\ref{fig:eda_dist} mostra as distribuições dos dez atributos \texttt{
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.96\textwidth]{figures/eda_feature_distributions.png}
+    \includegraphics[width=0.90\textwidth]{figures/eda_feature_distributions.png}
     \caption{Histogramas e densidades dos dez atributos \texttt{\_mean} por diagnóstico. O valor $r$ em cada painel indica a correlação com o alvo (maligno $= 1$).}
     \label{fig:eda_dist}
 \end{figure}
@@ -229,13 +233,13 @@ Pelo critério de Tukey ($1,5\times$ o intervalo interquartil), 171 das 569 amos
 As etapas abaixo foram ordenadas para que nenhuma estatística do conjunto de teste, ou das partições de validação, entre no ajuste dos modelos (código em \texttt{src/supervised/preprocess.py} e \texttt{evaluate.py}):
 
 \begin{enumerate}
-    \item \textbf{Divisão treino/teste antes de qualquer transformação.} A função \texttt{train\_test\_split} separou 20\% da base para teste, com estratificação pela classe e semente 42. O treino ficou com 455 amostras (170 malignas, 37,36\%) e o teste com 114 (42 malignas, 36,84\%). Essa mesma partição é usada pelo avaliador da Parte~2.
+    \item \textbf{Divisão treino/teste antes de qualquer transformação.} A função \texttt{train\_test\_split} separou 20\% da base para teste, com estratificação pela classe e semente 42. O treino ficou com 455 amostras (170 malignas, 37,36\%) e o teste com 114 (42 malignas, 36,84\%). Essa mesma partição (semente 42) corresponde à configuração padrão e à referência \textit{baseline} do avaliador da Parte~2.
     \item \textbf{Validação cruzada apenas no treino.} Usou-se \texttt{StratifiedKFold} com 5 partições, embaralhamento e semente 42. Os índices foram gerados uma vez e reutilizados por todos os modelos e configurações, garantindo comparação nas mesmas partições (364 amostras de treino e 91 de validação por dobra, com 37,36\% de malignos).
-    \item \textbf{Transformações dentro do \textit{pipeline}.} Um \texttt{ColumnTransformer} aplica \texttt{SimpleImputer} (mediana) e \texttt{StandardScaler}, seguidos do classificador, em um único \texttt{Pipeline} do scikit-learn~\cite{pedregosa2011scikit}. Como o \textit{pipeline} inteiro é passado ao \texttt{GridSearchCV}, a mediana, a média e o desvio-padrão são recalculados no treino de cada partição e, no ajuste final, em todo o conjunto de treino. O imputador não altera os dados atuais, mas prepara o \textit{pipeline} para entradas incompletas. Na Árvore de Decisão, no Random Forest e no AdaBoost o \texttt{StandardScaler} foi omitido para manter os limiares das divisões nas unidades originais das medidas.
+    \item \textbf{Transformações dentro do \textit{pipeline}.} Um \texttt{ColumnTransformer} encadeia \texttt{SimpleImputer} (mediana) e \texttt{StandardScaler}, seguidos do classificador em um único \texttt{Pipeline} do scikit-learn~\cite{pedregosa2011scikit}. Como todo o \textit{pipeline} é passado ao \texttt{GridSearchCV}, a mediana, a média e o desvio-padrão são recalculados no treino de cada partição e, no ajuste final, em todo o conjunto de treino. O imputador não altera os dados atuais, mas prepara o \textit{pipeline} para entradas incompletas. Na Árvore de Decisão, no Random Forest e no AdaBoost, omitiu-se o \texttt{StandardScaler} para manter os limiares das divisões nas unidades originais das medidas.
     \item \textbf{Seleção e teste.} Em cada modelo, escolheu-se a configuração de maior F1-macro médio nas 5 partições (empates resolvidos pela ordem da grade). O conjunto de teste foi avaliado uma única vez, após o reajuste do modelo escolhido em todo o treino.
 \end{enumerate}
 
-Foram registradas a acurácia, a precisão, a revocação e o F1 em média macro, além da ROC-AUC calculada a partir da saída contínua do modelo (\texttt{decision\_function} ou \texttt{predict\_proba}). O F1-macro foi adotado como critério de seleção porque atribui peso igual às duas classes. A matriz de confusão de validação soma as cinco partições de validação (totalizando as 455 amostras de treino).
+Foram registradas a acurácia, a precisão, a revocação e o F1 em média macro, além da ROC-AUC calculada a partir da saída contínua do modelo (\texttt{decision\_function} ou \texttt{predict\_proba}). Com 62,74\% de casos benignos, a acurácia isoladamente pode induzir conclusões incorretas: um classificador trivial que previsse sempre a classe majoritária atingiria 62,74\% de acurácia sem detectar um único tumor maligno, e mesmo modelos com alta acurácia podem ocultar taxas elevadas de falsos negativos na classe minoritária (como na Árvore de Decisão no teste, que soma 92,98\% de acurácia mas falha em 19,0\% dos malignos). Por isso, adotou-se o F1-macro como critério de seleção, atribuindo peso igual às duas classes. A matriz de confusão de validação soma as cinco partições de validação (totalizando as 455 amostras de treino).
 
 \subsection{Modelos e hiperparâmetros}
 
@@ -260,7 +264,7 @@ AdaBoost & \texttt{n\_estimators} $\in$ \{25, 50, 100, 200\}; \texttt{learning\_
 \end{tabularx}
 \end{table}
 
-As curvas de ajuste de cada grade estão em \texttt{results/figures/p1\_tuning\_*.png}. Na árvore, a configuração escolhida ficou 1,5 ponto percentual de F1 acima da segunda colocada, e profundidades maiores degradaram a validação (0,913 sem limite de profundidade com entropia), caracterizando sobreajuste. No KNN, $k = 3$ e $k = 7$ ficaram separados por menos de meio ponto percentual.
+As curvas de ajuste de cada grade estão em \texttt{results/figures/p1\_tuning\_*.png}. Na árvore, a configuração escolhida ficou 1,5 ponto percentual de F1 acima da segunda colocada, e profundidades maiores degradaram a validação (0,913 sem limite de profundidade com entropia), caracterizando sobreajuste. As regras da árvore final (\texttt{results/tables/p1\_decision\_tree\_rules.txt} e \texttt{p1\_decision\_tree.png}) admitem leitura clínica direta: o nó raiz testa \texttt{perimeter\_worst} $\le 114,45$; o ramo principal benigno (\texttt{perimeter\_worst} $\le 114,45$, \texttt{concave\_points\_worst} $\le 0,111$, \texttt{area\_se} $\le 45,17$ e \texttt{texture\_worst} $\le 33,35$) isola 223 amostras benignas puras, enquanto o ramo principal maligno (\texttt{perimeter\_worst} $> 114,45$ e \texttt{concave\_points\_mean} $> 0,0501$) isola 135 amostras malignas puras -- apenas duas regras cobrem 78,7\% do treino com 100\% de pureza. No KNN, $k = 3$ e $k = 7$ ficaram separados por menos de meio ponto percentual.
 
 \subsection{Resultados}
 
@@ -269,7 +273,7 @@ A Tabela~\ref{tab:p1_cv} apresenta a média e o desvio-padrão das métricas nas
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Validação cruzada estratificada (5 partições do treino, média $\pm$ desvio-padrão). Em negrito, o melhor valor de cada coluna.}
+\caption{Validação cruzada estratificada (5 partições do treino, média $\pm$ desvio-padrão; Precisão, Revocação e F1 em média macro). Em negrito, o melhor valor de cada coluna.}
 \label{tab:p1_cv}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
@@ -288,7 +292,7 @@ AdaBoost & $0,9714 \pm 0,0098$ & $0,9733 \pm 0,0119$ & $0,9665 \pm 0,0121$ & $0,
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Conjunto de teste (114 amostras, 42 malignas), avaliado uma única vez. FN: malignos classificados como benignos; FP: benignos classificados como malignos.}
+\caption{Conjunto de teste (114 amostras, 42 malignas), avaliado uma única vez (Precisão, Revocação e F1 em média macro). FN: malignos classificados como benignos; FP: benignos classificados como malignos.}
 \label{tab:p1_teste}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
 \toprule
@@ -359,7 +363,7 @@ Quanto à metodologia, há cinco limitações: (i)~o teste possui 114 amostras (
 
 \subsection{Formulação matemática do Problema 13}
 
-O Problema~13 da lista oficial do edital (Apêndice~A) prescreve: \textit{``13. Seleção de features em um dataset usando uma string binária para indicar atributos''}~\cite{guyon2003introduction}. Formaliza-se a tarefa como a busca por uma máscara binária de decisão $x = (x_1, x_2, \dots, x_D) \in \{0, 1\}^D$, com $D = 30$ atributos da base UCI. O bit $x_i = 1$ indica a seleção do $i$-ésimo atributo para compor o subconjunto ativo $S(x) = \{i \in \{1, \dots, D\} \mid x_i = 1\}$, enquanto $x_i = 0$ determina seu descarte.
+O Problema~13 da lista oficial do edital (Apêndice~A) prescreve: \textit{``13. Seleção de features em um dataset usando uma string binária para indicar atributos''}. Seguindo a formulação \textit{wrapper} de seleção de variáveis~\cite{guyon2003introduction}, modela-se a tarefa como a busca por uma máscara binária de decisão $x = (x_1, x_2, \dots, x_D) \in \{0, 1\}^D$, com $D = 30$ atributos da base UCI. O bit $x_i = 1$ indica a seleção do $i$-ésimo atributo para compor o subconjunto ativo $S(x) = \{i \in \{1, \dots, D\} \mid x_i = 1\}$, enquanto $x_i = 0$ determina seu descarte.
 
 \paragraph{Restrição de viabilidade.}
 Uma solução candidata é viável se e somente se selecionar ao menos um atributo:
@@ -373,7 +377,7 @@ Busca-se maximizar o F1-macro em validação cruzada no treino enquanto se penal
     \max_{x \in \{0, 1\}^D} f(x) = \mathrm{F1}_{\mathrm{macro, CV}}\!\left( X_{\mathrm{train}}[:, S(x)],\, y_{\mathrm{train}} \right) - \alpha \cdot \frac{\|x\|_1}{D},
     \label{eq:fitness}
 \end{equation}
-em que $\alpha = 0,05$ pondera a parcimônia dimensional ($\|x\|_1 / D \in (0, 1]$). O avaliador único (\path{src/optimization/problem.py}) utiliza como classificador \textit{wrapper} um $k$-NN ($k = 5$) com \texttt{StandardScaler} interno sobre as mesmas 5 partições estratificadas do treino da Parte~1, aliado a um cache indexado pela tupla de atributos ativos para evitar recomputações redundantes (mantendo a contabilização estrita do orçamento de avaliações).
+em que $\alpha = 0,05$ pondera a parcimônia dimensional ($\|x\|_1 / D \in (0, 1]$). O avaliador único (\path{src/optimization/problem.py}) adota como classificador \textit{wrapper} um $k$-NN ($k = 5$) com \texttt{SimpleImputer} (mediana) e \texttt{StandardScaler} ajustados separadamente em cada uma das 5 partições estratificadas do treino (sem vazamento de dados), aliado a um cache indexado pela tupla de atributos ativos para evitar recomputações redundantes (mantendo a contabilização estrita do orçamento de avaliações).
 
 \paragraph{Tratamento de restrições e reparo.}
 Caso algum operador estocástico produza o vetor nulo $x = \vec{0}$ ($\|x\|_1 = 0$), aplica-se imediatamente o operador de reparo:
@@ -383,13 +387,13 @@ Caso algum operador estocástico produza o vetor nulo $x = \vec{0}$ ($\|x\|_1 = 
         e_k \;\text{com } k \sim \mathcal{U}\{1, \dots, D\}, & \text{se } \|x\|_1 = 0,
     \end{cases}
 \end{equation}
-em que $e_k$ é o $k$-ésimo vetor da base canônica (ativando um único bit sorteado uniformemente). Esse mecanismo garante taxa de viabilidade de 100\% durante toda a busca.
+em que $e_k$ é o $k$-ésimo vetor da base canônica (ativando um único bit sorteado uniformemente). Esse mecanismo garante taxa de viabilidade de 100\% durante toda a busca. A interface segue integralmente o Apêndice~B (\texttt{decode}, \texttt{evaluate} e \texttt{repair}) e é validada isoladamente em \texttt{tests/test\_problem.py} com solução viável conhecida, vetor nulo inválido ($x = \vec{0}$), reparo determinístico e instâncias sintéticas controladas.
 
 \subsection{Algoritmo Genético (AG)}
 
-Implementado do zero em \texttt{src/optimization/genetic.py} com codificação binária direta de comprimento $D = 30$~\cite{goldberg1989genetic}:
+Implementado do zero em \texttt{src/optimization/genetic.py} com codificação binária direta de comprimento $D = 30$ e critério de parada em $B = 1.000$ avaliações~\cite{goldberg1989genetic}:
 \begin{itemize}
-    \item \textbf{População ($N = 25$):} Dimensionada para proporcionar diversidade inicial adequada e cerca de 42 gerações completas dentro do orçamento fixo de $B = 1.000$ avaliações.
+    \item \textbf{População e inicialização ($N = 25$):} Inicialização uniforme em $\{0, 1\}^{30}$ seguida de \texttt{repair($x$)}, dimensionada para proporcionar diversidade inicial adequada e cerca de 42 gerações completas dentro do orçamento fixo.
     \item \textbf{Seleção por torneio binário ($k = 2$):} Impõe pressão seletiva moderada, reduzindo o risco de convergência prematura.
     \item \textbf{Cruzamento ($p_c = 0,85$):} Cruzamento de dois pontos como padrão (preservando blocos contíguos de atributos correlacionados), com suporte também ao cruzamento uniforme bit a bit.
     \item \textbf{Mutação \textit{bit-flip} ($p_m = 1/D \approx 0,0333$):} Inverte cada bit independentemente com probabilidade $1/D$ (em média 1 bit por indivíduo), seguida de \texttt{repair($x$)} imediato.
@@ -398,40 +402,40 @@ Implementado do zero em \texttt{src/optimization/genetic.py} com codificação b
 
 \subsection{PSO Binário via função sigmoide (BPSO)}
 
-Implementado do zero em \texttt{src/optimization/swarm.py} conforme a adaptação discreta de Kennedy e Eberhart~\cite{kennedy1997discrete}:
+Implementado do zero em \texttt{src/optimization/swarm.py} conforme a adaptação discreta de Kennedy e Eberhart~\cite{kennedy1997discrete}. Optou-se pelo PSO Binário em vez de ACO porque a seleção de atributos consiste em decisões binárias independentes sem ordem sequencial ou estrutura de grafo, permitindo interpretar cada velocidade como a propensão contínua de ativação do respectivo atributo:
 \begin{itemize}
-    \item \textbf{Enxame ($N = 20$):} Cada partícula mantém posição binária $x_i \in \{0, 1\}^D$ e velocidade contínua $v_i \in [-v_{\max}, v_{\max}]^D$, com $v_{\max} = 4,0$ (totalizando a inicialização mais 49 iterações síncronas em $B = 1.000$).
+    \item \textbf{Enxame ($N = 20$):} Cada partícula mantém posição binária viável $x_i \in \{0, 1\}^D$ e velocidade contínua $v_i \in [-v_{\max}, v_{\max}]^D$, com $v_{\max} = 4,0$ (totalizando a inicialização mais 49 iterações síncronas em $B = 1.000$).
     \item \textbf{Atualização de velocidade:}
     \begin{equation}
         v_{id}(t+1) = w(t)\,v_{id}(t) + c_1 r_1 \bigl(p_{id} - x_{id}(t)\bigr) + c_2 r_2 \bigl(g_d - x_{id}(t)\bigr),
     \end{equation}
     com $c_1 = c_2 = 2,0$, $r_1, r_2 \sim \mathcal{U}(0, 1)$, memória individual $p_i$ (\textit{pbest}) e global $g$ (\textit{gbest}). Adotou-se inércia constante $w = 1,0$: diferentemente do PSO contínuo, no BPSO o amortecimento ($w < 1$) reduz $|v_{id}|$ a zero nas dimensões em consenso, levando $S(v_{id}) \to 0,5$ e reinserindo aleatoriedade ao fim da busca.
-    \item \textbf{Transferência sigmoide:} A probabilidade de ativar o bit $d$ é dada por
+    \item \textbf{Transferência sigmoide e reparo:} A probabilidade de ativar o bit $d$ é dada por
     \begin{equation}
         S(v_{id}) = \frac{1}{1 + e^{-v_{id}}}, \qquad x_{id}(t+1) = \begin{cases}
             1, & \text{se } u_{id} < S(v_{id}), \\
             0, & \text{caso contrário,}
         \end{cases}
     \end{equation}
-    com $u_{id} \sim \mathcal{U}(0, 1)$. O truncamento (\textit{clamping}) em $[-4, 4]$ limita $S(v) \in [0,018;\, 0,982]$, preservando uma taxa residual de exploração e evitando travamento prematuro de bits.
+    com $u_{id} \sim \mathcal{U}(0, 1)$, seguida de \texttt{repair($x_i$)} caso todos os bits resultem nulos. O truncamento (\textit{clamping}) em $[-4, 4]$ limita $S(v) \in [0,018;\, 0,982]$, preservando uma taxa residual de exploração e evitando travamento prematuro de bits.
 \end{itemize}
 
 \subsection{Sistema Imunológico Artificial (CLONALG)}
 
-Implementado do zero em \texttt{src/optimization/immune.py} segundo o princípio da seleção clonal de de~Castro e Von~Zuben~\cite{decastro2002clonalg}:
+Implementado do zero em \texttt{src/optimization/immune.py} segundo o princípio da seleção clonal proposto por de~Castro e Von~Zuben~\cite{decastro2002clonalg}:
 \begin{itemize}
     \item \textbf{Repertório ($N = 20$):} Conjunto de 20 anticorpos binários viáveis, com afinidade dada diretamente por $f(x)$.
     \item \textbf{Seleção e proliferação clonal ($n_1 = 10$, $\beta = 0,5$):} Os $n_1$ anticorpos mais afins geram um número de clones inversamente proporcional ao seu posto $i \in \{1, \dots, n_1\}$:
     \begin{equation}
-        C_i = \operatorname{round}\!\left( \frac{\beta \cdot N}{i} \right),
+        C_i = \max\!\left(1,\, \operatorname{round}\!\left( \frac{\beta \cdot N}{i} \right)\right),
     \end{equation}
-    totalizando 30 clones por geração.
+    com arredondamento \textit{half-up} ($\lfloor x + 0,5 \rfloor$), totalizando 29 clones por geração (sequência 10, 5, 3, 3, 2, 2, 1, 1, 1, 1).
     \item \textbf{Hipermutação somática inversa:} A taxa de mutação cresce linearmente com o posto $i$, refinando localmente os melhores anticorpos e perturbando intensamente os de menor afinidade:
     \begin{equation}
         p_{m, i} = p_{\min} + (p_{\max} - p_{\min}) \cdot \frac{i - 1}{n_1 - 1},
     \end{equation}
-    com $p_{\min} = 1/D \approx 0,0333$ e $p_{\max} = 0,20$. Cada anticorpo selecionado é substituído pelo seu melhor clone caso haja melhora estrita.
-    \item \textbf{Edição de receptores ($d = 4$):} Os 4 anticorpos de menor afinidade são substituídos a cada ciclo por novos receptores aleatórios viáveis, mantendo a diversidade do repertório (34 avaliações por geração, $\approx 29$ gerações em $B = 1.000$).
+    com $p_{\min} = 1/D \approx 0,0333$ e $p_{\max} = 0,20$. Garante-se a inversão de ao menos um bit por clone (evitando reavaliar cópias idênticas) seguida de \texttt{repair($x$)} para recuperar qualquer clone nulo; cada anticorpo selecionado é substituído pelo seu melhor clone caso haja melhora estrita.
+    \item \textbf{Edição de receptores ($d = 4$):} Os 4 anticorpos de menor afinidade são substituídos a cada ciclo por novos receptores aleatórios viáveis, mantendo a diversidade do repertório (33 avaliações por geração, totalizando 29 gerações completas e uma parcial em $B = 1.000$).
 \end{itemize}
 
 \section{Parte 3: Protocolo Experimental Comparativo e Resultados}
@@ -441,20 +445,20 @@ Implementado do zero em \texttt{src/optimization/immune.py} segundo o princípio
 
 Os experimentos foram executados em ambiente Linux (kernel 6.8.0, arquitetura \texttt{x86\_64}) com processador de 12 núcleos lógicos e 32~GB de RAM, em Python~3.12 com scikit-learn~1.6 e NumPy~2.2 (\path{src/optimization/experiment.py}). Para garantir rigor comparativo e reprodutibilidade:
 \begin{itemize}
-    \item Conduziram-se \textbf{10 execuções independentes} por algoritmo sob as sementes registradas \texttt{[42, 101, 202, 303, 404, 505, 606, 707, 808, 909]}.
+    \item Conduziram-se \textbf{10 execuções independentes} por algoritmo sob as sementes registradas \texttt{[42, 101, 202, 303, 404, 505, 606, 707, 808, 909]}. Em cada semente, o mesmo valor inicializa o otimizador e a partição estratificada 80\%/20\% (e seus 5 folds de CV), com a semente 42 coincidindo exatamente com a Parte~1; assim, dentro de cada semente, todos os métodos competem sobre exatamente os mesmos dados e folds, preservando o pareamento estatístico.
     \item Impôs-se um \textbf{orçamento comum estrito de $B = 1.000$ avaliações} da função objetivo por execução, contabilizando inicialização, descendentes, partículas, clones mutados e novos receptores.
-    \item Incluíram-se duas referências (\textit{baselines}): (i)~modelo determinístico com todos os 30 atributos ($x = \vec{1}$); e (ii)~Busca Aleatória Viável sob o mesmo orçamento de $B = 1.000$ avaliações nas 10 sementes.
-    \item O conjunto de teste retido (114 amostras) permaneceu isolado durante toda a busca e foi avaliado apenas ao final sobre os melhores subconjuntos encontrados.
+    \item Incluíram-se duas referências (\textit{baselines}): (i)~modelo determinístico com todos os 30 atributos ($x = \vec{1}$) na partição padrão (semente 42); e (ii)~Busca Aleatória Viável sob o mesmo orçamento de $B = 1.000$ avaliações nas 10 sementes.
+    \item Em cada semente, o conjunto de teste retido (114 amostras) permaneceu isolado durante toda a busca e foi avaliado apenas ao final sobre o melhor subconjunto encontrado.
 \end{itemize}
 
 \subsection{Resultados comparativos e generalização}
 
-A Tabela~\ref{tab:p2_resumo} consolida as métricas das 10 execuções independentes. Os três métodos bioinspirados elevaram expressivamente tanto o fitness $f(x)$ quanto o F1-CV bruto em relação ao \textit{baseline} completo ($0,9618$) e à busca aleatória ($0,9734$), reduzindo a dimensionalidade média em cerca de 70\%. A Tabela~\ref{tab:p2_teste} detalha o desempenho no conjunto de teste final da melhor solução absoluta obtida por cada método.
+A Tabela~\ref{tab:p2_resumo} consolida as métricas das 10 execuções independentes. Os três métodos bioinspirados elevaram expressivamente tanto o fitness $f(x)$ quanto o F1-CV bruto em relação ao \textit{baseline} completo (F1-CV de $0,9618$) e à busca aleatória (F1-CV médio de $0,9734$), reduzindo a dimensionalidade média em cerca de 70\%. A Tabela~\ref{tab:p2_teste} detalha o desempenho no conjunto de teste da melhor solução em CV obtida por cada método.
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Resumo comparativo das 10 execuções independentes ($B = 1.000$ avaliações; taxa de viabilidade de 100\% em todos os métodos; 1 avaliação no \textit{baseline} completo). Em negrito, os melhores valores entre as meta-heurísticas.}
+\caption{Resumo comparativo das 10 execuções independentes ($B = 1.000$ avaliações; taxa de viabilidade de 100\% em todos os métodos; 1 avaliação no \textit{baseline} completo na semente 42). Em negrito, os melhores valores entre as meta-heurísticas.}
 \label{tab:p2_resumo}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
 \toprule
@@ -473,7 +477,7 @@ Todas (Baseline) & 0,9118 & $0,9118 \pm 0,0000$ & 0,9118 & 0,0000 & $0,9618 \pm 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Avaliação pós-otimização do melhor subconjunto absoluto de cada método no conjunto de teste final (114 amostras). Na média das 10 sementes, o F1-macro no teste foi de $0,9529 \pm 0,0191$ (BPSO), $0,9472 \pm 0,0210$ (AG) e $0,9421 \pm 0,0226$ (CLONALG).}
+\caption{Avaliação pós-otimização do melhor subconjunto em CV de cada método no conjunto de teste retido da respectiva semente (114 amostras). Como cada semente define sua própria partição estratificada 80/20, a comparação mais justa entre métodos é dada pela média de F1-macro no teste nas 10 sementes: $0,9529 \pm 0,0191$ (BPSO), $0,9472 \pm 0,0210$ (AG), $0,9444 \pm 0,0171$ (Busca Aleatória) e $0,9421 \pm 0,0226$ (CLONALG).}
 \label{tab:p2_teste}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
 \toprule
@@ -508,7 +512,7 @@ A Figura~\ref{fig:convergencia} mostra a evolução média $\pm$ desvio-padrão 
         \caption{F1-macro bruto em validação cruzada.}
         \label{fig:conv_f1}
     \end{subfigure}
-    \caption{Curvas de convergência (média $\pm$ desvio-padrão das 10 execuções independentes sob orçamento $B = 1.000$).}
+    \caption{Curvas de convergência (média $\pm$ desvio-padrão das 10 execuções independentes sob orçamento $B = 1.000$; linha tracejada: referência com os 30 atributos na semente 42).}
     \label{fig:convergencia}
 \end{figure}
 
@@ -516,16 +520,21 @@ As Figuras~\ref{fig:boxplots} e~\ref{fig:tradeoff} ilustram a dispersão entre s
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.84\textwidth]{figures/p2_boxplots_fitness_features.png}
-    \caption{Distribuição do fitness final $f(x)$ (esquerda) e do número de atributos selecionados (direita) nas 10 execuções.}
-    \label{fig:boxplots}
-\end{figure}
-
-\begin{figure}[t!]
-    \centering
-    \includegraphics[width=0.54\textwidth]{figures/p2_tradeoff_f1_features.png}
-    \caption{Relação de compromisso (\textit{trade-off}) entre F1-macro em validação cruzada e dimensionalidade $\|x\|_1$.}
-    \label{fig:tradeoff}
+    \begin{subfigure}[b]{0.60\textwidth}
+        \centering
+        \includegraphics[height=4.05cm,keepaspectratio]{figures/p2_boxplots_fitness_features.png}
+        \caption{Distribuição do fitness $f(x)$ e de $\|x\|_1$ nas 10 execuções.}
+        \label{fig:boxplots}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.38\textwidth}
+        \centering
+        \includegraphics[height=4.05cm,keepaspectratio]{figures/p2_tradeoff_f1_features.png}
+        \caption{\textit{Trade-off} entre F1-macro (CV) e $\|x\|_1$.}
+        \label{fig:tradeoff}
+    \end{subfigure}
+    \caption{Dispersão entre sementes e compromisso entre desempenho preditivo e parcimônia no Problema~13.}
+    \label{fig:p2_dist}
 \end{figure}
 
 \subsection{Frequência dos atributos selecionados}
@@ -539,7 +548,7 @@ A Figura~\ref{fig:features_freq} apresenta a frequência percentual de seleção
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.86\textwidth]{figures/p2_frequencia_atributos.png}
+    \includegraphics[width=0.72\textwidth]{figures/p2_frequencia_atributos.png}
     \caption{Frequência percentual de seleção de cada um dos 30 atributos nas 10 execuções independentes de AG, BPSO e CLONALG.}
     \label{fig:features_freq}
 \end{figure}
@@ -558,9 +567,9 @@ Para avaliar se as diferenças observadas entre métodos são estatisticamente s
 Os resultados consolidam quatro conclusões principais integrando as duas partes do estudo:
 \begin{enumerate}
     \item \textbf{Classificação supervisionada e pré-processamento:} Na Parte~1, a padronização dentro do \textit{pipeline} foi decisiva para KNN e SVM RBF, e os métodos de comitê superaram a Árvore de Decisão em todas as métricas. SVM, Random Forest e AdaBoost empataram no teste (F1-macro de 0,9713), com o SVM recomendado pela liderança e menor variância na validação cruzada.
-    \item \textbf{Eficácia das meta-heurísticas no Problema~13:} Na Parte~2, AG, BPSO e CLONALG reduziram a base de 30 para cerca de 8 a 9 atributos (economia de até 80\% nos melhores subconjuntos) enquanto elevaram o F1-CV do \textit{wrapper} $k$-NN de 0,9618 para acima de 0,979, superando a busca aleatória com $p < 0,01$.
-    \item \textbf{Generalização e custo computacional:} Na média das 10 sementes, o BPSO manteve F1-macro de $0,9529$ no teste (equivalente aos $0,9521$ com todas as 30 features), embora o melhor indivíduo individual em CV (6--8 atributos) tenha sofrido leve queda no teste ($0,9238$--$0,9330$), fenômeno típico de sobreajuste de seleção em subconjuntos muito agressivos~\cite{cawley2010overfitting}. Em esforço computacional, o BPSO destacou-se como o mais rápido ($77,5\text{ s}$ em média) graças à taxa elevada de reuso de cache nas iterações finais de convergência, frente a $101,4\text{ s}$ do AG, $154,1\text{ s}$ do CLONALG e $349,5\text{ s}$ da Busca Aleatória (que raramente revisita máscaras).
-    \item \textbf{Limitações e trabalhos futuros:} A penalização escalar fixa ($\alpha = 0,05$) condensa acurácia e parcimônia em um único objetivo. Como extensão natural, recomenda-se a formulação multi-objetivo explícita (por exemplo, NSGA-II ou MOPSO) para gerar uma fronteira de Pareto contínua, bem como o uso de validação cruzada repetida ou aninhada no avaliador para mitigar o sobreajuste da busca de atributos.
+    \item \textbf{Eficácia das meta-heurísticas no Problema~13:} Na Parte~2, AG, BPSO e CLONALG reduziram a base de 30 para cerca de 8 a 9 atributos (economia de até 80\% nos melhores subconjuntos) enquanto elevaram o F1-CV médio do \textit{wrapper} $k$-NN de 0,9618 para valores entre 0,9786 e 0,9806, superando a busca aleatória com $p < 0,01$.
+    \item \textbf{Generalização e custo computacional:} Na média das 10 sementes, o BPSO manteve F1-macro de $0,9529$ no teste (equivalente aos $0,9521$ com todas as 30 features na partição padrão), embora a melhor solução individual em CV (6--8 atributos) tenha apresentado F1 de teste menor ($0,9238$--$0,9330$), resultado compatível tanto com sobreajuste de seleção em subconjuntos muito agressivos~\cite{cawley2010overfitting} quanto com a variação de dificuldade entre partições estratificadas (na semente 505, todos os métodos tiveram F1 de teste inferior à média). Em esforço computacional, o BPSO destacou-se como o mais rápido ($77,5\text{ s}$ em média) graças à taxa elevada de reuso de cache nas iterações finais de convergência, frente a $101,4\text{ s}$ do AG, $154,1\text{ s}$ do CLONALG e $349,5\text{ s}$ da Busca Aleatória (que raramente revisita máscaras).
+    \item \textbf{Limitações e trabalhos futuros:} A penalização escalar fixa ($\alpha = 0,05$) condensa acurácia e parcimônia em um único objetivo, e o uso da mesma semente para o otimizador e o particionamento acopla variância algorítmica à variância dos splits. Como extensões naturais, recomendam-se separar a semente dos dados da semente dos otimizadores, adotar validação cruzada repetida ou aninhada no avaliador para mitigar o sobreajuste de seleção e explorar uma formulação multi-objetivo explícita (como NSGA-II ou MOPSO) para obter uma fronteira de Pareto contínua.
 \end{enumerate}
 
 \section{Reprodutibilidade}
@@ -569,18 +578,14 @@ Os resultados consolidam quatro conclusões principais integrando as duas partes
 Todos os experimentos, testes, tabelas, figuras e este relatório em PDF podem ser reproduzidos integralmente a partir da raiz do repositório (\url{https://github.com/joaovitor3105/trabalho-ia-2026}, tag \texttt{v1.0-submissao}) por meio dos alvos do \texttt{Makefile}:
 
 \begin{lstlisting}
-# 1. Instalar dependências em ambiente virtual Python 3.12
-make install
-
+# 1. Criar ambiente virtual Python 3.12 e instalar dependências
+python3 -m venv .venv && source .venv/bin/activate && make install
 # 2. Executar suíte automatizada de testes unitários (99 testes)
 make test
-
 # 3. Executar Parte 1 (Aprendizado Supervisionado e Ensembles)
 make part1
-
 # 4. Executar Parte 2/3 (Protocolo Comparativo: AG, BPSO, CLONALG e baselines)
 make part2
-
 # 5. Compilar este relatório técnico (pdflatex + bibtex)
 make report
 \end{lstlisting}
